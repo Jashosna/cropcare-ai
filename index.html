@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CropCare AI — Simple Crop Health &amp; Leaf Checker</title>
+  <meta name="description" content="Upload a clear photo of a plant leaf to check if your crop is healthy or has a disease, and get easy-to-follow causes and prevention tips.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23245C43'><path d='M12 2C6.5 2 2 6.5 2 12c0 3.6 1.9 6.8 4.8 8.5C6.3 19.3 6 17.7 6 16c0-5 3.5-9.3 8.3-10 1.2-.2 2.4-.1 3.5.2C17.2 4 14.8 2 12 2zm7.7 5.1C18.6 6.4 17.3 6 16 6c-4.4 0-8 3.6-8 8 0 1.5.4 3 1.2 4.2C10.1 19.3 11 20.3 12 21c5.5 0 10-4.5 10-10 0-1.4-.3-2.7-.8-3.9h-1.5z'/></svg>">
+</head>
+<body>
+
+  <!-- Clean Sticky Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-link" aria-label="CropCare AI Home">
+        <svg class="brand-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22C6.5 22 2 17.5 2 12c0-5.5 4.5-10 10-10 1.5 0 3 .3 4.3 1 1.2.7 2.3 1.6 3.1 2.7C20.6 7 21 8.5 21 10c0 6.6-5.4 12-12 12z"></path>
+          <path d="M12 2a10 10 0 0 1 10 10c0 5-3.5 9-8 10"></path>
+          <path d="M7 12c2.5-1 5.5 1 7.5 3"></path>
+          <path d="M11 7c1.5 2 1.5 5 0 7"></path>
+        </svg>
+        <span>CropCare AI</span>
+        <span class="brand-tag">Plant Helper</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="detection.html" class="nav-link">Check a Leaf</a></li>
+          <li><a href="about.html" class="nav-link">How It Works</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="detection.html" class="btn btn-primary btn-sm">
+          <span>Check a Leaf</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-nav-link active">Home</a></li>
+        <li><a href="detection.html" class="mobile-nav-link">Check a Leaf</a></li>
+        <li><a href="about.html" class="mobile-nav-link">How It Works</a></li>
+      </ul>
+      <a href="detection.html" class="btn btn-primary mobile-nav-cta">Check a Leaf</a>
+    </div>
+  </header>
+
+  <main id="mainContent">
+
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Hero Left Content -->
+          <div class="hero-content">
+            <div class="eyebrow">
+              <span class="eyebrow-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+                Easy Crop Health Check
+              </span>
+            </div>
+
+            <h1 id="heroTitle" class="hero-title">
+              Spot plant problems early and keep your crops healthy.
+            </h1>
+
+            <p class="hero-lead">
+              Upload a clear photo of a leaf to see if your plant looks healthy or has a common disease. You will get simple causes, easy prevention tips, and see how much of the leaf is affected.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="detection.html" class="btn btn-primary btn-lg" id="heroDetectBtn">
+                <span>Check a Leaf Now</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="about.html" class="btn btn-secondary btn-lg" id="heroLearnMoreBtn">
+                <span>How It Works</span>
+              </a>
+            </div>
+
+            <div class="hero-academic-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>Simple photo check with plain-language care and prevention advice.</span>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual -->
+          <div class="hero-visual-wrapper">
+            <div class="hero-shape-bg" aria-hidden="true"></div>
+            <div class="hero-image-card">
+              <img src="assets/images/hero-leaf.jpg" alt="Close-up photo of a fresh green plant leaf in morning sunlight" class="hero-image" width="600" height="450" loading="eager">
+              <div class="hero-floating-badge" aria-hidden="true">
+                <div class="badge-dot"></div>
+                <div>
+                  <div class="badge-text-title">Quick Leaf Check</div>
+                  <div class="badge-text-sub">Spots common crop problems</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Feature Strip -->
+    <section class="trust-strip reveal-on-scroll" aria-label="What this tool helps you do">
+      <div class="container">
+        <div class="trust-grid">
+          
+          <div class="trust-item">
+            <div class="trust-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">14 Common Crops</div>
+              <div class="trust-sub">Covers tomato, potato, apple, corn, grape, and more</div>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">Fast &amp; Easy to Use</div>
+              <div class="trust-sub">Just pick your crop and upload one clear leaf photo</div>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">Simple Causes &amp; Care Tips</div>
+              <div class="trust-sub">Explains why it happens and how to stop it in plain words</div>
+            </div>
+          </div>
+
+        </div>
+
+        <p class="trust-disclaimer">
+          Helpful guide only: This tool gives quick plant care information from your photo. Please check with a local farm advisor or garden expert before using strong sprays.
+        </p>
+      </div>
+    </section>
+
+    <!-- Minimal Call to Action Section -->
+    <section class="section reveal-on-scroll" aria-labelledby="ctaTitle">
+      <div class="container">
+        <div class="cta-box">
+          <div class="eyebrow" style="color: var(--color-earth);">Get Started</div>
+          <h2 id="ctaTitle">Take the first step toward healthier crops.</h2>
+          <p>
+            Choose your crop and upload a leaf photo to get an instant health check along with simple causes and prevention steps.
+          </p>
+          <div class="cta-buttons">
+            <a href="detection.html" class="btn btn-earth btn-lg" id="ctaDetectBtn">
+              <span>Check a Leaf</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="about.html" class="btn btn-secondary btn-lg" id="ctaAboutBtn">
+              <span>How It Works</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="index.html" class="brand-link">
+            <svg class="brand-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22C6.5 22 2 17.5 2 12c0-5.5 4.5-10 10-10 1.5 0 3 .3 4.3 1 1.2.7 2.3 1.6 3.1 2.7C20.6 7 21 8.5 21 10c0 6.6-5.4 12-12 12z"></path>
+              <path d="M12 2a10 10 0 0 1 10 10c0 5-3.5 9-8 10"></path>
+              <path d="M7 12c2.5-1 5.5 1 7.5 3"></path>
+            </svg>
+            <span>CropCare AI</span>
+          </a>
+          <p>
+            A simple, easy-to-use tool to help spot leaf diseases early and share everyday tips to protect your plants.
+          </p>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4 class="footer-title">Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="detection.html">Check a Leaf</a></li>
+            <li><a href="about.html">How It Works</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4 class="footer-title">Helpful Info</h4>
+          <ul class="footer-links">
+            <li><a href="about.html#steps">3 Easy Steps</a></li>
+            <li><a href="about.html#crops">Supported Crops</a></li>
+            <li><a href="about.html#photo-tips">Photo Tips</a></li>
+            <li><a href="about.html#good-to-know">Good to Know</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-disclaimer">
+          <strong>Friendly Reminder:</strong> CropCare AI is an informational helper for checking plant leaves. Always ask a local farm advisor or garden specialist before applying chemical sprays.
+        </p>
+        <p class="footer-copy">&copy; 2026 CropCare AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1211 @@
+{
+  "Apple___Apple_scab": {
+    "disease_name": "Apple Scab",
+    "crop": "Apple",
+    "status": "diseased",
+    "symptoms": "Dull olive-green or dark brown fuzzy spots appear on leaves and fruit. Over time, the spots turn darker and rough, and affected leaves may turn yellow and fall off early.",
+    "causes": [
+      "Caused by a common plant fungus (mold) that lives through winter on old fallen apple leaves.",
+      "Cool, rainy spring weather splashes tiny mold seeds onto fresh new leaves.",
+      "Crowded branches that stay wet for many hours help the spots spread fast."
+    ],
+    "prevention": [
+      "Plant apple types that naturally resist scab (such as Liberty, Freedom, or Enterprise).",
+      "Trim extra branches in late winter so sunlight and breeze can dry the leaves quickly.",
+      "Rake up and throw away or compost fallen leaves in autumn so the fungus does not survive winter."
+    ],
+    "management": [
+      "Clear away fallen leaves and rotting fruit around the base of the tree.",
+      "Water at the ground level instead of using overhead sprinklers that wet the leaves.",
+      "If scab has been a big problem before, ask a local garden store or farm advisor about safe protective sprays in early spring."
+    ],
+    "when_to_seek_help": "Ask a local farm advisor or orchard expert if spots show up on many leaves early in spring or start damaging the apples.",
+    "source_urls": [
+      {
+        "title": "Penn State Extension — Apple Scab",
+        "url": "https://extension.psu.edu/apple-disease-apple-scab"
+      },
+      {
+        "title": "Cornell Fruit Resources — Apple Scab",
+        "url": "https://ecommons.cornell.edu/handle/1813/43074"
+      }
+    ]
+  },
+  "Apple___Black_rot": {
+    "disease_name": "Apple Black Rot",
+    "crop": "Apple",
+    "status": "diseased",
+    "symptoms": "Small purple dots on leaves grow into round spots with light brown centers and dark edges (often looking like frog eyes). Apples on the tree can develop firm brown rot that turns black and dries up.",
+    "causes": [
+      "Caused by a fungus that hides in dead branches, bark cracks, and old dried apples left on the tree.",
+      "Warm, wet weather spreads the fungus from dead wood onto healthy leaves and fruit.",
+      "Trees weakened by winter injury, heat, or damage are easier for it to infect."
+    ],
+    "prevention": [
+      "Cut off dead or damaged branches during dry winter weather.",
+      "Pick off and throw away all dried, rotten apples hanging on the tree or lying on the ground.",
+      "Keep trees healthy with steady watering and basic soil care so the bark stays strong."
+    ],
+    "management": [
+      "Cut diseased branches several inches below the damaged area and wipe your clippers clean after each cut.",
+      "Burn or bag and throw away the cut branches away from your trees.",
+      "Ask a local farm advisor if a spring protective spray is needed in your area."
+    ],
+    "when_to_seek_help": "Talk to a tree fruit expert if deep bark sores wrap around main branches or if fruit keeps rotting even after cleaning up dead wood.",
+    "source_urls": [
+      {
+        "title": "Penn State Extension — Apple Black Rot",
+        "url": "https://extension.psu.edu/apple-disease-black-rot"
+      },
+      {
+        "title": "Ohio State Extension — Black Rot of Apple",
+        "url": "https://ohioline.osu.edu/factsheet/plpath-fru-24"
+      }
+    ]
+  },
+  "Apple___Cedar_apple_rust": {
+    "disease_name": "Cedar Apple Rust",
+    "crop": "Apple",
+    "status": "diseased",
+    "symptoms": "Bright yellow-orange round spots appear on the top of apple leaves, sometimes with tiny dark dots in the center. The bottom of the leaf may grow small raised orange bumps.",
+    "causes": [
+      "Caused by a fungus that needs two trees to survive: cedar (or juniper) trees and apple trees.",
+      "In warm, rainy spring weather, orange jelly-like growths on nearby cedar trees send tiny spores through the wind to apple leaves.",
+      "High spring moisture helps those spores stick and grow on young apple leaves."
+    ],
+    "prevention": [
+      "Choose rust-resistant apple varieties (such as Liberty, Freedom, or Redfree) when planting new trees.",
+      "If you have cedar or juniper bushes nearby, look for brown knobby growths in late winter and trim them off before spring rains.",
+      "Keep apple trees spaced well so leaves dry quickly after rain."
+    ],
+    "management": [
+      "Pick off and throw away heavily spotted leaves to keep the tree tidy.",
+      "If cedar trees are close by and cannot be removed, ask a local garden expert about timing a protective spray in spring.",
+      "Always follow the safety instructions on any garden product label."
+    ],
+    "when_to_seek_help": "Check with a local farm advisor if more than one-fifth of the tree's leaves are falling off early or if apples start getting spotted.",
+    "source_urls": [
+      {
+        "title": "Purdue Extension — Cedar Apple Rust",
+        "url": "https://www.extension.purdue.edu/extmedia/BP/BP-35-W.pdf"
+      },
+      {
+        "title": "University of Minnesota Extension — Cedar Apple Rust",
+        "url": "https://extension.umn.edu/plant-diseases/cedar-apple-rust"
+      }
+    ]
+  },
+  "Apple___healthy": {
+    "disease_name": "Healthy Apple Leaf",
+    "crop": "Apple",
+    "status": "healthy",
+    "symptoms": "The leaf looks even, bright green, and firm with clean edges. There are no brown rot spots, bright orange rust marks, or fuzzy patches.",
+    "causes": [
+      "Good sunlight, fresh air moving through the branches, and steady watering keep leaves strong.",
+      "Healthy soil nutrients help the tree fight off common leaf spots on its own."
+    ],
+    "prevention": [
+      "Trim crowded branches once a year in late winter so sun and air reach the whole tree.",
+      "Water at the base of the tree during dry weeks instead of wetting the leaves.",
+      "Rake away fallen leaves in autumn so pests and molds do not have a place to hide."
+    ],
+    "management": [
+      "Look over the leaves once a week during spring and summer to catch any new spots early.",
+      "Wipe pruning shears with rubbing alcohol between trees so you do not accidentally spread germs.",
+      "Keep grass and weeds pulled back from the trunk and add a light layer of mulch."
+    ],
+    "when_to_seek_help": "Ask a local garden or farm advisor if leaves suddenly turn yellow, curl up, or drop off during the growing season.",
+    "source_urls": [
+      {
+        "title": "Penn State Extension — Tree Fruit Guide",
+        "url": "https://extension.psu.edu/tree-fruit-production"
+      },
+      {
+        "title": "Cornell — Tree Fruit Care",
+        "url": "https://treefruit.cornell.edu/"
+      }
+    ]
+  },
+  "Blueberry___healthy": {
+    "disease_name": "Healthy Blueberry Leaf",
+    "crop": "Blueberry",
+    "status": "healthy",
+    "symptoms": "The leaves are deep, rich green and firm with smooth, healthy edges. There are no burned tips, yellow patches, or dark spots.",
+    "causes": [
+      "Blueberries stay healthiest in slightly sour (acidic), loose, well-drained soil.",
+      "Steady root moisture and good airflow around the bushes keep leaf problems away."
+    ],
+    "prevention": [
+      "Keep soil acidic (pH around 4.5 to 5.2) if you test your soil, because blueberries dislike sweet or chalky soil.",
+      "Cover the soil around the roots with 3 to 4 inches of pine bark or sawdust mulch to hold moisture and stop weeds.",
+      "Water near the roots with a drip hose rather than spraying over the leaves."
+    ],
+    "management": [
+      "Cut out old, thick woody stems in winter so fresh young branches can grow.",
+      "Check bushes once a week for bugs or early leaf spots.",
+      "Avoid feeding strong fertilizer late in summer, as soft new shoots can get hurt by early frost."
+    ],
+    "when_to_seek_help": "Ask a berry expert if leaves turn bright yellow while their veins stay green, or if branch tips suddenly dry up.",
+    "source_urls": [
+      {
+        "title": "Michigan State Extension — Blueberry Care",
+        "url": "https://www.canr.msu.edu/blueberries/"
+      },
+      {
+        "title": "NC State Extension — Blueberry Guide",
+        "url": "https://blueberries.ces.ncsu.edu/"
+      }
+    ]
+  },
+  "Cherry_(including_sour)___Powdery_mildew": {
+    "disease_name": "Cherry Powdery Mildew",
+    "crop": "Cherry",
+    "status": "diseased",
+    "symptoms": "White, flour-like dusty patches grow on young leaves and soft green shoots. Affected leaves often curl upward, feel stiff or brittle, and drop early.",
+    "causes": [
+      "Caused by a fungus that grows on the surface of young cherry leaves.",
+      "Warm days with damp, humid air (even without heavy rain) help this white mold spread quickly.",
+      "Too much nitrogen fertilizer makes extra soft new shoots that the mildew loves."
+    ],
+    "prevention": [
+      "Trim cherry trees so sunlight and breeze can move freely through the branches.",
+      "Do not over-feed the tree with strong nitrogen fertilizer, which causes weak, fast leaf growth.",
+      "Watch young shoots closely during warm, muggy weather."
+    ],
+    "management": [
+      "Cut off and throw away badly coated shoots and water sprouts at the base or center of the tree.",
+      "Ask a local garden center about safe garden oils or mildew sprays if it keeps spreading.",
+      "Keep fallen leaves cleaned up at the end of the season."
+    ],
+    "when_to_seek_help": "Contact a local farm advisor if the white powder spreads onto ripening cherries or covers a large part of the tree.",
+    "source_urls": [
+      {
+        "title": "WSU Tree Fruit — Cherry Powdery Mildew",
+        "url": "https://treefruit.wsu.edu/crop-protection/disease-management/cherry-powdery-mildew/"
+      },
+      {
+        "title": "UC IPM — Cherry Powdery Mildew",
+        "url": "https://ipm.ucanr.edu/agriculture/cherry/powdery-mildew/"
+      }
+    ]
+  },
+  "Cherry_(including_sour)___healthy": {
+    "disease_name": "Healthy Cherry Leaf",
+    "crop": "Cherry",
+    "status": "healthy",
+    "symptoms": "The leaves are wide, glossy dark green, and have clean edges. There are no white dusty patches, small holes, or curled tips.",
+    "causes": [
+      "Well-drained soil, plenty of sunlight, and dry trunks help cherry trees stay healthy.",
+      "Trimming in dry weather prevents germs from entering fresh cuts."
+    ],
+    "prevention": [
+      "Do light pruning during dry summer weather so cuts heal quickly without catching mold.",
+      "Water deeply at the root area during dry spells, keeping water off the tree trunk.",
+      "Place a ring of mulch around the tree to protect roots, leaving a few inches of bare space right next to the trunk."
+    ],
+    "management": [
+      "Check leaves weekly for early spots or bug bites.",
+      "Clean your pruning tools with disinfectant when moving between trees.",
+      "Rake up and remove fallen leaves in late fall."
+    ],
+    "when_to_seek_help": "Ask a fruit tree expert if you see sticky amber sap oozing from the bark, sudden leaf yellowing with purple dots, or dying branches.",
+    "source_urls": [
+      {
+        "title": "Penn State Extension — Stone Fruit Care",
+        "url": "https://extension.psu.edu/stone-fruit-diseases"
+      },
+      {
+        "title": "UC IPM — Cherry Care",
+        "url": "https://ipm.ucanr.edu/agriculture/cherry/"
+      }
+    ]
+  },
+  "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+    "disease_name": "Corn Gray Leaf Spot",
+    "crop": "Corn (Maize)",
+    "status": "diseased",
+    "symptoms": "Small tan spots with yellow edges grow into long, narrow, rectangular gray-brown patches lined up along the leaf veins.",
+    "causes": [
+      "Caused by a fungus that survives winter in old corn stalks and leaves left on top of the soil.",
+      "Warm, muggy weather and heavy morning dew splash and spread the fungus onto new corn leaves.",
+      "Planting corn in the exact same spot year after year builds up the fungus in the soil."
+    ],
+    "prevention": [
+      "Pick corn seed types that are bred to resist gray leaf spot.",
+      "Rotate crops—plant something other than corn (like beans or vegetables) in that spot for 1 to 2 years.",
+      "Clear or mix old corn stalks into the soil after harvest so they break down faster."
+    ],
+    "management": [
+      "Check lower leaves often as the corn grows tall, especially during humid weeks.",
+      "Make sure plants are not packed too tightly so air can dry the leaves.",
+      "For large fields, ask a local crop advisor whether a protective spray is worthwhile before tassels appear."
+    ],
+    "when_to_seek_help": "Talk to a local farm advisor if the gray spots climb up to the leaves near the corn ears before pollination.",
+    "source_urls": [
+      {
+        "title": "Purdue Extension — Gray Leaf Spot of Corn",
+        "url": "https://extension.purdue.edu/fieldcrops/corn/gray-leaf-spot/"
+      },
+      {
+        "title": "Iowa State Extension — Gray Leaf Spot",
+        "url": "https://crops.extension.iastate.edu/cropnews/2021/07/gray-leaf-spot-corn"
+      }
+    ]
+  },
+  "Corn_(maize)___Common_rust_": {
+    "disease_name": "Corn Common Rust",
+    "crop": "Corn (Maize)",
+    "status": "diseased",
+    "symptoms": "Small, dusty cinnamon-brown bumps appear scattered on both the top and bottom of corn leaves. If you rub them, rusty brown powder may come off.",
+    "causes": [
+      "Caused by a rust fungus whose tiny spores blow in on the wind from warmer regions.",
+      "Cool to mild temperatures (around 60–77°F) with morning dew or rain help the spores infect leaves.",
+      "Young, tender sweet corn planted late in the season is especially easy for windborne rust to hit."
+    ],
+    "prevention": [
+      "Choose corn varieties labeled as rust-resistant, especially for sweet corn.",
+      "Plant on time in spring rather than very late in the season when windborne rust is heaviest."
+    ],
+    "management": [
+      "Check leaves weekly; light rust on older field corn often does not hurt the harvest.",
+      "Keep plants well-watered and fed so they stay strong even with a few spots.",
+      "For sweet corn or seed corn, ask a local farm advisor if a spray is needed when spots appear early."
+    ],
+    "when_to_seek_help": "Ask a farm advisor if rusty bumps cover the upper leaves of sweet corn before the ears form.",
+    "source_urls": [
+      {
+        "title": "University of Minnesota Extension — Common Rust in Corn",
+        "url": "https://extension.umn.edu/corn-pest-management/common-rust-corn"
+      },
+      {
+        "title": "Illinois Field Crop Diseases — Common Rust",
+        "url": "https://cropdisease.cropsciences.illinois.edu/corn/common-rust.html"
+      }
+    ]
+  },
+  "Corn_(maize)___Northern_Leaf_Blight": {
+    "disease_name": "Northern Corn Leaf Blight",
+    "crop": "Corn (Maize)",
+    "status": "diseased",
+    "symptoms": "Long, cigar-shaped gray-green or tan patches (1 to 6 inches long) start on lower leaves and slowly move up the plant.",
+    "causes": [
+      "Caused by a fungus that stays alive over winter on old corn leaves and stalks left on the ground.",
+      "Rainy, humid weather and warm temperatures (65–80°F) splash spores onto lower corn leaves.",
+      "Growing corn in the same patch every year without rotating makes it much more likely."
+    ],
+    "prevention": [
+      "Plant corn seeds marked as resistant to Northern Leaf Blight.",
+      "Rotate corn with a different crop (such as soybeans or garden greens) for 1 to 2 years.",
+      "Clear or turn under old corn stalks after harvest so they rot away before next spring."
+    ],
+    "management": [
+      "Watch lower leaves as the corn grows; pulling off badly blighted bottom leaves in small gardens can slow spread.",
+      "Water at the ground level early in the day instead of spraying overhead.",
+      "For larger farms, ask a local crop advisor about timing protective sprays if wet weather continues."
+    ],
+    "when_to_seek_help": "Contact a crop advisor if long tan patches reach the leaves around the corn ears early in the season.",
+    "source_urls": [
+      {
+        "title": "Purdue Extension — Northern Corn Leaf Blight",
+        "url": "https://www.extension.purdue.edu/extmedia/bp/bp-84-w.pdf"
+      },
+      {
+        "title": "Penn State Extension — Northern Corn Leaf Blight",
+        "url": "https://extension.psu.edu/northern-corn-leaf-blight"
+      }
+    ]
+  },
+  "Corn_(maize)___healthy": {
+    "disease_name": "Healthy Corn Leaf",
+    "crop": "Corn (Maize)",
+    "status": "healthy",
+    "symptoms": "Strong, deep green leaf blades with clean edges and no rusty bumps, gray stripes, or chewed holes.",
+    "causes": [
+      "Even spacing, good soil nutrients, and steady water during ear growth keep corn healthy.",
+      "Keeping weeds down early gives young corn plenty of sun and food."
+    ],
+    "prevention": [
+      "Test your soil and feed balanced plant nutrients before planting.",
+      "Plant seeds at a steady depth (about 1.5 to 2 inches) with good spacing between plants.",
+      "Pull or control weeds early so corn does not have to fight for water and sunlight."
+    ],
+    "management": [
+      "Walk through your corn weekly to check leaf color and look for insects.",
+      "Make sure plants get steady water when tassels and silk are forming."
+    ],
+    "when_to_seek_help": "Ask a farm advisor if large patches of corn turn pale yellow, show purple stripes, or lean over.",
+    "source_urls": [
+      {
+        "title": "Iowa State Extension — Corn Growing Guide",
+        "url": "https://crops.extension.iastate.edu/corn"
+      },
+      {
+        "title": "Purdue Extension — Corn Care",
+        "url": "https://ag.purdue.edu/agry/extension/"
+      }
+    ]
+  },
+  "Grape___Black_rot": {
+    "disease_name": "Grape Black Rot",
+    "crop": "Grape",
+    "status": "diseased",
+    "symptoms": "Small reddish-brown round spots with dark borders appear on leaves. Grapes turn brown, get soft, and then shrivel into hard black raisins.",
+    "causes": [
+      "Caused by a fungus that hides over winter in dried, shriveled grapes and old stems.",
+      "Warm, rainy weather in late spring and summer splashes spores onto young leaves and grape clusters.",
+      "Thick, shady vines that stay damp after rain allow the rot to spread rapidly."
+    ],
+    "prevention": [
+      "Trim grapevines so air and sunlight can pass easily through the leaves and fruit clusters.",
+      "Remove and throw away all shriveled black grapes from the vines and the ground during winter.",
+      "Keep grass and weeds trimmed under the vines to reduce damp air."
+    ],
+    "management": [
+      "Clean up old leaves and dried fruit before new spring buds open.",
+      "Ask a local garden or vineyard advisor about protective sprays from early shoot growth until grapes are pea-sized.",
+      "Always follow the product label carefully."
+    ],
+    "when_to_seek_help": "Talk to a grape specialist if black rot starts ruining young grape clusters before they grow.",
+    "source_urls": [
+      {
+        "title": "Cornell Viticulture — Grape Black Rot",
+        "url": "https://grapesandwine.cals.cornell.edu/"
+      },
+      {
+        "title": "Ohio State Extension — Black Rot of Grape",
+        "url": "https://ohioline.osu.edu/factsheet/plpath-fru-24"
+      }
+    ]
+  },
+  "Grape___Esca_(Black_Measles)": {
+    "disease_name": "Grape Esca (Black Measles)",
+    "crop": "Grape",
+    "status": "diseased",
+    "symptoms": "Leaves show striking yellow or reddish-brown stripes between green veins (like tiger stripes). Grapes may have small dark spots, and old woody stems may have dark streaks inside.",
+    "causes": [
+      "Caused by wood-rotting fungi that enter through large pruning cuts on older grape trunks.",
+      "Pruning during rainy or foggy weather makes it easy for airborne spores to land on fresh cuts.",
+      "Hot, dry summer stress after wet springs can make symptoms suddenly show up on leaves."
+    ],
+    "prevention": [
+      "Wait until late winter (when the vine is nearly ready to wake up) to prune, so cuts heal faster.",
+      "Never prune grapevines on rainy or misty days.",
+      "Cover large pruning cuts on thick trunks with a protective wound paste recommended for vines."
+    ],
+    "management": [
+      "Cut out badly affected branches back to clean, light-colored wood and wipe clippers clean between vines.",
+      "Mark vines that show tiger-striped leaves in summer so you remember to care for or replace them in winter.",
+      "Water vines steadily during hot spells so they do not suffer sudden drought shock."
+    ],
+    "when_to_seek_help": "Ask a vineyard specialist if young vines suddenly wilt or if main trunks start dying.",
+    "source_urls": [
+      {
+        "title": "UC IPM — Grape Esca / Black Measles",
+        "url": "https://ipm.ucanr.edu/agriculture/grape/measles-black-measles-or-esca/"
+      },
+      {
+        "title": "Cornell Extension — Grape Trunk Diseases",
+        "url": "https://ecommons.cornell.edu/handle/1813/43098"
+      }
+    ]
+  },
+  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+    "disease_name": "Grape Leaf Blight",
+    "crop": "Grape",
+    "status": "diseased",
+    "symptoms": "Uneven reddish-brown dead spots appear on leaves, sometimes with a faint yellow ring around them. Badly spotted leaves dry up and fall off early in late summer.",
+    "causes": [
+      "Caused by a fungus that stays on old fallen grape leaves over winter.",
+      "Warm, humid late-summer weather and damp, shady vines let the spots grow and join together.",
+      "Too much nitrogen fertilizer creates overly leafy vines that trap moisture."
+    ],
+    "prevention": [
+      "Thin out crowded shoots and extra leaves around the grape clusters so air dries the vine fast.",
+      "Use balanced fertilizer instead of too much nitrogen, so the vine does not grow a thick, shady wall of leaves.",
+      "Rake up and remove or shred fallen grape leaves after harvest."
+    ],
+    "management": [
+      "Open up the vine canopy by trimming stray shoots for better airflow.",
+      "If leaf blight happens every year, ask a local garden advisor about safe copper or sulfur sprays.",
+      "Always follow safety wait times on labels before picking grapes."
+    ],
+    "when_to_seek_help": "Ask a grape advisor if leaves start dropping off heavily before the grapes are ripe.",
+    "source_urls": [
+      {
+        "title": "UC IPM — Grape Care Guidelines",
+        "url": "https://ipm.ucanr.edu/agriculture/grape/"
+      },
+      {
+        "title": "Texas A&M Extension — Grape Diseases Guide",
+        "url": "https://aggie-horticulture.tamu.edu/fruit-nut/files/2015/04/grape_diseases.pdf"
+      }
+    ]
+  },
+  "Grape___healthy": {
+    "disease_name": "Healthy Grape Leaf",
+    "crop": "Grape",
+    "status": "healthy",
+    "symptoms": "Bright, wide green leaves with crisp edges and clean veins. There are no white powdery coats, tiger stripes, or brown dead spots.",
+    "causes": [
+      "Training vines on a sturdy trellis lets sunlight and breeze keep leaves dry and healthy.",
+      "Balanced soil care and steady drip watering support strong vine growth."
+    ],
+    "prevention": [
+      "Train and tie shoots neatly along wires or a trellis to keep air moving.",
+      "Check soil nutrients every year or two and feed only what the vines need.",
+      "Water at the roots using drip irrigation rather than spraying the leaves."
+    ],
+    "management": [
+      "Look at the vines every week or two for early signs of mildew or leaf-eating bugs.",
+      "Clean pruning shears when moving from one vine row to another.",
+      "Keep weeds trimmed neatly under the vines."
+    ],
+    "when_to_seek_help": "Ask a grape expert if vines suddenly stop growing, leaves turn oddly shaped, or rows turn yellow.",
+    "source_urls": [
+      {
+        "title": "UC IPM — Grape Guide",
+        "url": "https://ipm.ucanr.edu/agriculture/grape/"
+      },
+      {
+        "title": "Cornell Extension — Grape Growing",
+        "url": "https://grapesandwine.cals.cornell.edu/"
+      }
+    ]
+  },
+  "Orange___Haunglongbing_(Citrus_greening)": {
+    "disease_name": "Citrus Greening",
+    "crop": "Orange",
+    "status": "diseased",
+    "symptoms": "Leaves show uneven blotchy yellow-and-green patches that do not match on both sides of the leaf vein, along with thick veins or yellow shoots. Oranges stay small, lopsided, and taste bitter.",
+    "causes": [
+      "Caused by bacteria carried from tree to tree by a tiny jumping bug called the Asian citrus psyllid.",
+      "Can also spread if someone grafts or plants cuttings taken from an infected tree.",
+      "Once a tree gets it, the bacteria block food from moving through the tree's sap."
+    ],
+    "prevention": [
+      "Only buy and plant healthy citrus trees from licensed, inspected plant nurseries.",
+      "Check young, tender leaf tips often for tiny citrus psyllid bugs or white waxy threads.",
+      "Never move citrus plants, cuttings, or leaves out of areas with citrus quarantine rules."
+    ],
+    "management": [
+      "Control the tiny psyllid bugs using methods recommended by your local agricultural office.",
+      "Remove confirmed infected trees quickly so bugs do not carry the illness to healthy nearby trees.",
+      "Keep healthy trees well-fed and watered under local expert advice."
+    ],
+    "when_to_seek_help": "Report suspected citrus greening right away to your local or state agriculture department—it is a serious, regulated citrus disease.",
+    "source_urls": [
+      {
+        "title": "USDA APHIS — Citrus Greening Info",
+        "url": "https://www.aphis.usda.gov/plant-pests-diseases/citrus-greening"
+      },
+      {
+        "title": "UF/IFAS Extension — Citrus Greening",
+        "url": "https://edis.ifas.ufl.edu/publication/PP263"
+      },
+      {
+        "title": "UC IPM — Citrus Greening",
+        "url": "https://ipm.ucanr.edu/pest-management/citrus-greening/"
+      }
+    ]
+  },
+  "Peach___Bacterial_spot": {
+    "disease_name": "Peach Bacterial Spot",
+    "crop": "Peach",
+    "status": "diseased",
+    "symptoms": "Small, watery gray-brown spots appear on leaves. The centers dry up and drop out, leaving tiny holes that look like pellet holes. Peaches may get sunken dark spots and cracks.",
+    "causes": [
+      "Caused by bacteria that hide over winter in tiny cracks on peach twigs and buds.",
+      "Wind-driven rain splashes the bacteria onto young leaves and fruit.",
+      "Sandy, windy spots can blow tiny sand grains against leaves, making tiny scratches where bacteria enter."
+    ],
+    "prevention": [
+      "Plant peach types that resist bacterial spot in your area.",
+      "Avoid windy, bare sandy spots, or plant a row of windbreak trees to block blowing sand.",
+      "Trim the tree into an open bowl shape so sunlight and wind dry the leaves fast."
+    ],
+    "management": [
+      "Water at the ground level instead of using overhead sprinklers.",
+      "Ask a local farm advisor about safe copper sprays during winter dormancy or before buds open.",
+      "Trim out dead twigs in winter and wipe clippers clean often."
+    ],
+    "when_to_seek_help": "Ask a fruit tree advisor if lots of leaves drop early in summer or if peaches develop deep cracks.",
+    "source_urls": [
+      {
+        "title": "Penn State Extension — Peach Bacterial Spot",
+        "url": "https://extension.psu.edu/peach-disease-bacterial-spot"
+      },
+      {
+        "title": "Clemson Extension — Peach Diseases",
+        "url": "https://hgic.clemson.edu/factsheet/peach-diseases/"
+      }
+    ]
+  },
+  "Peach___healthy": {
+    "disease_name": "Healthy Peach Leaf",
+    "crop": "Peach",
+    "status": "healthy",
+    "symptoms": "Long, smooth dark green leaves with clean edges. There are no tiny shot-holes, curled red bumps, or sticky sores on branches.",
+    "causes": [
+      "Open branches that let sunlight inside and steady root watering keep peach trees thriving.",
+      "Clean ground around the trunk stops weeds and pests from crowding the tree."
+    ],
+    "prevention": [
+      "Shape the tree with an open center so sunshine reaches every fruiting branch.",
+      "Keep a 3- to 4-foot circle around the trunk free of weeds and cover it with light mulch.",
+      "Water steadily while the fruit is growing and swelling."
+    ],
+    "management": [
+      "Check leaves and fruit weekly for early signs of rot or borers.",
+      "Pick up and throw away any fallen or rotten peaches during the season.",
+      "Disinfect pruning shears before trimming a different tree."
+    ],
+    "when_to_seek_help": "Ask a fruit advisor if leaves turn thick, bumpy, and red (peach leaf curl) or if sticky gum leaks from the trunk.",
+    "source_urls": [
+      {
+        "title": "UGA Extension — Peach Care Handbook",
+        "url": "https://extension.uga.edu/publications/detail.html?number=B1310"
+      },
+      {
+        "title": "Penn State Extension — Stone Fruit Care",
+        "url": "https://extension.psu.edu/stone-fruit-diseases"
+      }
+    ]
+  },
+  "Pepper,_bell___Bacterial_spot": {
+    "disease_name": "Bell Pepper Bacterial Spot",
+    "crop": "Bell Pepper",
+    "status": "diseased",
+    "symptoms": "Small, watery dark spots appear on leaves and turn brown with yellow edges. Spots may tear or fall out, and peppers can grow raised, rough scabs.",
+    "causes": [
+      "Caused by bacteria that can arrive on untreated seeds or young nursery plants.",
+      "Rain or overhead watering splashes bacteria from leaf to leaf in warm, humid weather.",
+      "Touching or working around pepper plants while the leaves are wet spreads it quickly."
+    ],
+    "prevention": [
+      "Start with clean, disease-free seeds and healthy starter plants from a trusted nursery.",
+      "Pick pepper varieties bred to resist bacterial spot.",
+      "Do not plant peppers or tomatoes in the exact same garden spot for 2 to 3 years."
+    ],
+    "management": [
+      "Water at the base of plants using a watering can or drip hose instead of overhead sprinklers.",
+      "Wait until leaves are completely dry before touching, weeding, or picking peppers.",
+      "Ask a local garden center about safe copper-based sprays if weather stays warm and rainy."
+    ],
+    "when_to_seek_help": "Contact a local garden or farm advisor if leaf spots spread to many plants or cause lower leaves to drop off.",
+    "source_urls": [
+      {
+        "title": "Purdue Extension — Pepper Bacterial Spot",
+        "url": "https://extension.purdue.edu/article/1852"
+      },
+      {
+        "title": "UF/IFAS Extension — Bacterial Spot of Pepper",
+        "url": "https://edis.ifas.ufl.edu/publication/VH061"
+      }
+    ]
+  },
+  "Pepper,_bell___healthy": {
+    "disease_name": "Healthy Bell Pepper Leaf",
+    "crop": "Bell Pepper",
+    "status": "healthy",
+    "symptoms": "Glossy, firm, rich green leaves on sturdy upright stems, with no watery patches, yellowing, or dark spots.",
+    "causes": [
+      "Even soil moisture, warm sunshine, and balanced plant food keep pepper plants strong.",
+      "Mulch helps keep soil moisture steady and stops mud from splashing onto leaves."
+    ],
+    "prevention": [
+      "Keep soil evenly moist (not soaking wet or bone dry) to prevent fruit rot at the bottom of peppers.",
+      "Feed balanced plant food—too much nitrogen makes big leafy plants with fewer peppers.",
+      "Spread straw or garden mulch around plants to block weeds and keep soil cool."
+    ],
+    "management": [
+      "Check under leaves weekly for tiny bugs like aphids or thrips.",
+      "Wash plant stakes and ties before reusing them next year.",
+      "Pull weeds near the garden edge so bugs do not hide there."
+    ],
+    "when_to_seek_help": "Ask a garden advisor if plants suddenly droop and wilt at midday even though the soil is wet.",
+    "source_urls": [
+      {
+        "title": "UC IPM — Pepper Growing Guide",
+        "url": "https://ipm.ucanr.edu/agriculture/pepper/"
+      },
+      {
+        "title": "Texas A&M Extension — Pepper Care",
+        "url": "https://aggie-horticulture.tamu.edu/vegetable/guides/"
+      }
+    ]
+  },
+  "Potato___Early_blight": {
+    "disease_name": "Potato Early Blight",
+    "crop": "Potato",
+    "status": "diseased",
+    "symptoms": "Dark brown or black round spots appear on older lower leaves first, often showing rings inside the spot like a bullseye target, with a yellow ring around the edge.",
+    "causes": [
+      "Caused by a common fungus that lives in old potato or tomato plant bits in the soil.",
+      "Rain or sprinklers splash soil up onto the lowest leaves.",
+      "Warm, damp weather and tired, under-fed plants let the spots spread upward."
+    ],
+    "prevention": [
+      "Plant certified clean seed potatoes rather than old grocery store potatoes.",
+      "Do not grow potatoes or tomatoes in the same spot for 2 to 3 years.",
+      "Keep plants well-fed and watered, as stressed or hungry plants catch early blight much faster."
+    ],
+    "management": [
+      "Water at the ground level, or water early in the morning so leaves dry fast in the sun.",
+      "Pull off and bag spotted lower leaves during dry weather and clean up all plant bits after harvest.",
+      "If wet weather keeps it spreading, ask a local garden center about safe protective sprays."
+    ],
+    "when_to_seek_help": "Ask a local farm advisor if bullseye spots climb quickly into the top leaves while the potatoes are still growing underground.",
+    "source_urls": [
+      {
+        "title": "UW Extension — Early Blight of Potato",
+        "url": "https://learningstore.extension.wisc.edu/products/early-blight-of-potato-and-tomato"
+      },
+      {
+        "title": "Cornell — Potato Early Blight",
+        "url": "https://vegetablemdonline.ppath.cornell.edu/factsheets/Potato_EarlyBlt.htm"
+      }
+    ]
+  },
+  "Potato___Late_blight": {
+    "disease_name": "Potato Late Blight",
+    "crop": "Potato",
+    "status": "diseased",
+    "symptoms": "Large, dark brown or purplish-black wet-looking patches grow quickly on leaves and stems. In damp weather, a fine white fuzz may show on the underside of leaves, and plants can collapse fast.",
+    "causes": [
+      "Caused by an aggressive water-mold germ that spreads super fast in cool, wet, rainy weather.",
+      "Often starts from leftover rotting potatoes in compost piles, sprouting stray potatoes, or infected seed potatoes.",
+      "Tiny spores ride the wind for miles during cool, damp days."
+    ],
+    "prevention": [
+      "Only plant certified disease-free seed potatoes.",
+      "Never leave leftover potatoes in open cull piles, and pull up stray potato plants that sprout on their own.",
+      "Space rows well so wind can dry wet leaves quickly."
+    ],
+    "management": [
+      "Pull out, bag, and throw away infected plants right away during dry weather—never put them in home compost.",
+      "Check nearby potato and tomato plants closely every couple of days during cool, wet spells.",
+      "Ask a local farm advisor immediately about protective sprays if late blight is reported in your area."
+    ],
+    "when_to_seek_help": "Tell your local farm extension office right away if you suspect late blight—it spreads very fast to neighbors' gardens and farms.",
+    "source_urls": [
+      {
+        "title": "USABlight — Late Blight Info",
+        "url": "https://usablight.org/"
+      },
+      {
+        "title": "Cornell — Potato Late Blight",
+        "url": "https://vegetablemdonline.ppath.cornell.edu/factsheets/Potato_LateBlt.htm"
+      }
+    ]
+  },
+  "Potato___healthy": {
+    "disease_name": "Healthy Potato Leaf",
+    "crop": "Potato",
+    "status": "healthy",
+    "symptoms": "Lush, deep green leaves on sturdy stems with no bullseye rings, dark wet blotches, or bug speckling.",
+    "causes": [
+      "Mounding soil gently around stems, steady watering, and clean seed potatoes keep plants thriving.",
+      "Good drainage stops roots and tubers from sitting in soggy ground."
+    ],
+    "prevention": [
+      "Mound loose soil up around the plant base as it grows so young potatoes stay covered and protected from sun.",
+      "Water steadily while plants are flowering and forming potatoes.",
+      "Use clean seed potatoes and rotate planting spots each year."
+    ],
+    "management": [
+      "Check leaves weekly for potato beetles, aphids, or early spots.",
+      "Clean digging tools and buckets before moving between garden beds.",
+      "Let potato tops die back naturally at harvest time so potato skins toughen up for storage."
+    ],
+    "when_to_seek_help": "Ask a garden or farm advisor if plants suddenly collapse, stems turn black near the soil, or leaves show patchy yellow patterns.",
+    "source_urls": [
+      {
+        "title": "UW Extension — Potato Growing Guide",
+        "url": "https://cropsandsoils.extension.wisc.edu/"
+      },
+      {
+        "title": "Cornell Extension — Potato Care",
+        "url": "https://cals.cornell.edu/"
+      }
+    ]
+  },
+  "Raspberry___healthy": {
+    "disease_name": "Healthy Raspberry Leaf",
+    "crop": "Raspberry",
+    "status": "healthy",
+    "symptoms": "Fresh green leaves with neat saw-toothed edges on strong upright canes. There is no white powder, purple cane spots, or yellow patchwork.",
+    "causes": [
+      "Well-drained soil, sunny raised beds, and open cane spacing keep raspberry roots and leaves healthy.",
+      "Trimming out old canes after fruiting lets fresh air move through the patch."
+    ],
+    "prevention": [
+      "Plant raspberries in loose, well-drained soil or raised beds so roots never sit in standing water.",
+      "Tie canes to wires or posts so sun and air reach all the leaves.",
+      "Water at the ground line instead of spraying over the top of the bushes."
+    ],
+    "management": [
+      "Cut out old canes that already produced berries right after harvest.",
+      "Thin crowded new shoots in early spring so the remaining canes stay sturdy.",
+      "Add clean straw or wood-chip mulch to hold moisture and keep weeds down."
+    ],
+    "when_to_seek_help": "Ask a berry expert if canes get dark purple spots near buds or if bright orange dust appears under the leaves.",
+    "source_urls": [
+      {
+        "title": "Penn State Extension — Raspberry Care",
+        "url": "https://extension.psu.edu/raspberry-and-blackberry-production-guide"
+      },
+      {
+        "title": "Cornell Fruit — Berry Growing Guide",
+        "url": "https://fruit.cornell.edu/berry/"
+      }
+    ]
+  },
+  "Soybean___healthy": {
+    "disease_name": "Healthy Soybean Leaf",
+    "crop": "Soybean",
+    "status": "healthy",
+    "symptoms": "Clean, three-part green leaves with even color and sturdy stems. There are no brown spots, frog-eye marks, or wilting.",
+    "causes": [
+      "Good seed quality, crop rotation, and well-drained soil help soybeans grow strong.",
+      "Avoiding heavy tractors or walking on wet soil keeps roots breathing easily."
+    ],
+    "prevention": [
+      "Choose clean, disease-resistant soybean seeds suited to your area.",
+      "Rotate soybeans with crops like corn or small grains instead of planting beans in the same field every year.",
+      "Give plants proper row spacing so air flows between leaves."
+    ],
+    "management": [
+      "Walk the field every week or two during summer to check leaves and pods.",
+      "Stay out of fields with heavy equipment when the ground is muddy to avoid packing down the soil."
+    ],
+    "when_to_seek_help": "Ask a farm advisor if patches of plants suddenly wilt, show yellow-and-brown patches between veins, or grow white cottony mold on stems.",
+    "source_urls": [
+      {
+        "title": "Iowa State Extension — Soybean Guide",
+        "url": "https://crops.extension.iastate.edu/soybean"
+      },
+      {
+        "title": "Purdue Extension — Soybean Care",
+        "url": "https://extension.purdue.edu/fieldcrops/soybean/"
+      }
+    ]
+  },
+  "Squash___Powdery_mildew": {
+    "disease_name": "Squash Powdery Mildew",
+    "crop": "Squash",
+    "status": "diseased",
+    "symptoms": "White, flour-like powdery spots appear on top and bottom of squash leaves and stems. Over time, leaves turn yellow, dry out, and die early, leaving squash exposed to sunburn.",
+    "causes": [
+      "Caused by a common fungus whose tiny white spores float easily on summer breezes.",
+      "Unlike many molds, powdery mildew does not even need rain—warm days and humid, shady leaves are enough.",
+      "Crowded squash vines growing in partial shade get hit hardest."
+    ],
+    "prevention": [
+      "Plant squash types marked as resistant to powdery mildew.",
+      "Give plants plenty of room in full sunshine so air flows freely between large leaves.",
+      "Pull weeds around the squash patch so moisture is not trapped."
+    ],
+    "management": [
+      "Snip off and throw away badly coated older leaves early to slow the white dust from spreading.",
+      "Ask a garden center about gentle garden-safe sprays (like horticultural oil, potassium bicarbonate, or sulfur) at the first sign of white spots.",
+      "Never spray sulfur on very hot days (over 90°F), as it can burn the leaves."
+    ],
+    "when_to_seek_help": "Ask a garden advisor if white mildew covers young plants before they even bloom.",
+    "source_urls": [
+      {
+        "title": "Cornell — Cucurbit Powdery Mildew",
+        "url": "https://vegetablemdonline.ppath.cornell.edu/factsheets/Cucurbits_PM.htm"
+      },
+      {
+        "title": "UC IPM — Squash Powdery Mildew",
+        "url": "https://ipm.ucanr.edu/agriculture/cucurbits/powdery-mildew/"
+      }
+    ]
+  },
+  "Strawberry___Leaf_scorch": {
+    "disease_name": "Strawberry Leaf Scorch",
+    "crop": "Strawberry",
+    "status": "diseased",
+    "symptoms": "Small, uneven dark purple spots appear on top of strawberry leaves. The spots grow and join together without white centers, making the whole leaf look burned or scorched.",
+    "causes": [
+      "Caused by a fungus that stays over winter on old infected strawberry leaves.",
+      "Spring rain or overhead sprinklers splash fungal seeds onto fresh new leaves.",
+      "Warm, wet weather and crowded strawberry beds speed up the damage."
+    ],
+    "prevention": [
+      "Start new beds with clean, certified disease-free strawberry plants.",
+      "Choose strawberry varieties that resist leaf scorch.",
+      "Water at the ground with drip lines or a soaker hose so leaves stay dry."
+    ],
+    "management": [
+      "After picking berries for the season, trim old leaves above the plant crown and rake them away.",
+      "Keep plants spaced well so air dries morning dew quickly.",
+      "If scorch keeps coming back every wet spring, ask a local garden advisor about safe protective sprays."
+    ],
+    "when_to_seek_help": "Talk to a berry advisor if scorched leaves cover more than a quarter of your strawberry patch.",
+    "source_urls": [
+      {
+        "title": "Ohio State Extension — Strawberry Leaf Scorch",
+        "url": "https://ohioline.osu.edu/factsheet/plpath-fru-34"
+      },
+      {
+        "title": "NC State Extension — Strawberry Care",
+        "url": "https://strawberries.ces.ncsu.edu/"
+      }
+    ]
+  },
+  "Strawberry___healthy": {
+    "disease_name": "Healthy Strawberry Leaf",
+    "crop": "Strawberry",
+    "status": "healthy",
+    "symptoms": "Bright, deep green three-part leaves with crisp toothed edges and sturdy crowns. No purple spots, white powder, or wilting.",
+    "causes": [
+      "Well-drained raised beds, clean straw mulch, and root-level watering keep strawberry leaves dry and clean.",
+      "Thinning extra runners lets sunlight and fresh air reach every plant."
+    ],
+    "prevention": [
+      "Plant in raised beds or well-drained soil so roots do not stay soggy.",
+      "Tuck clean straw mulch under the plants to keep fruit and leaves off bare dirt.",
+      "Water under the leaves using a drip hose or watering spout."
+    ],
+    "management": [
+      "Check weekly for slugs, tiny spider mites, or early leaf spots.",
+      "Thin out crowded runners each summer so plants stay healthy and productive.",
+      "Keep weeds pulled out of the strawberry bed."
+    ],
+    "when_to_seek_help": "Ask a berry advisor if whole strawberry plants suddenly wilt and collapse in warm weather.",
+    "source_urls": [
+      {
+        "title": "UC IPM — Strawberry Growing Guide",
+        "url": "https://ipm.ucanr.edu/agriculture/strawberry/"
+      },
+      {
+        "title": "UF/IFAS Extension — Strawberry Care",
+        "url": "https://edis.ifas.ufl.edu/"
+      }
+    ]
+  },
+  "Tomato___Bacterial_spot": {
+    "disease_name": "Tomato Bacterial Spot",
+    "crop": "Tomato",
+    "status": "diseased",
+    "symptoms": "Tiny, watery dark brown or black spots appear on leaves, often with yellow rings around them. Centers may tear, and tomatoes can get small raised scabby spots.",
+    "causes": [
+      "Caused by bacteria that can ride in on untreated seeds, starter plants, or old tomato/pepper stems in soil.",
+      "Rain and overhead sprinklers splash the bacteria from leaf to leaf.",
+      "Touching or pruning tomato plants while the leaves are wet spreads it rapidly."
+    ],
+    "prevention": [
+      "Use clean, disease-free seeds and healthy starter plants.",
+      "Wait 2 to 3 years before planting tomatoes or peppers in the same spot again.",
+      "Never touch, prune, or pick tomatoes when the leaves are wet from rain or morning dew."
+    ],
+    "management": [
+      "Water gently at the base of the plant instead of splashing water onto the leaves.",
+      "Wash tomato stakes, cages, and clippers with mild bleach water or disinfectant between seasons.",
+      "Ask a local garden center about safe copper-based sprays if wet weather keeps spreading spots."
+    ],
+    "when_to_seek_help": "Ask a garden or farm advisor if lots of lower leaves drop off or if spots appear on most of your tomatoes.",
+    "source_urls": [
+      {
+        "title": "Cornell — Tomato Bacterial Spot",
+        "url": "https://vegetablemdonline.ppath.cornell.edu/factsheets/Tomato_BacterialSpot.htm"
+      },
+      {
+        "title": "Purdue Extension — Tomato Bacterial Spot",
+        "url": "https://www.extension.purdue.edu/extmedia/BP/BP-83-W.pdf"
+      }
+    ]
+  },
+  "Tomato___Early_blight": {
+    "disease_name": "Tomato Early Blight",
+    "crop": "Tomato",
+    "status": "diseased",
+    "symptoms": "Dark brown round spots appear first on older bottom leaves, often with rings inside like a target or bullseye and a yellow halo around them.",
+    "causes": [
+      "Caused by a common fungus living in garden soil and old tomato or potato leftovers.",
+      "Rain or watering splashes tiny fungal spores from the dirt up onto the lowest leaves.",
+      "Warm, damp weather and crowded plants make it climb up the stem."
+    ],
+    "prevention": [
+      "Pick tomato types that resist early blight when buying seeds or plants.",
+      "Put straw, dry leaves, or garden mulch around the base of the plant so dirt does not splash onto leaves.",
+      "Snip off the lowest leaves near the ground once the plant grows tall, and rotate where you plant tomatoes each year."
+    ],
+    "management": [
+      "Tie tomatoes to stakes or use cages so leaves stay up off the damp ground and dry quickly.",
+      "Water at the soil line instead of wetting the leaves.",
+      "Pull off and throw away spotted bottom leaves during dry weather (do not put them in compost)."
+    ],
+    "when_to_seek_help": "Ask a local garden advisor if spots quickly climb up to the top half of the plant while fruit is growing.",
+    "source_urls": [
+      {
+        "title": "University of Minnesota Extension — Tomato Early Blight",
+        "url": "https://extension.umn.edu/disease-management/early-blight-tomato"
+      },
+      {
+        "title": "Penn State Extension — Tomato Early Blight",
+        "url": "https://extension.psu.edu/early-blight-of-tomato"
+      }
+    ]
+  },
+  "Tomato___Late_blight": {
+    "disease_name": "Tomato Late Blight",
+    "crop": "Tomato",
+    "status": "diseased",
+    "symptoms": "Large, dark purplish-brown wet-looking blotches spread fast on leaves and stems. In damp weather, faint white fuzz can show under the leaf, and tomatoes get firm greasy brown rot.",
+    "causes": [
+      "Caused by a fast-moving water-mold germ that thrives in cool, wet, rainy weather.",
+      "Spores can blow on the wind from nearby infected tomatoes or leftover sprouting potatoes.",
+      "Cool nights and wet leaves let it spread across a garden in just days."
+    ],
+    "prevention": [
+      "Buy healthy starter plants from trusted nurseries.",
+      "Do not plant tomatoes right next to potatoes, and pull up any stray volunteer tomato or potato plants.",
+      "Space plants wide apart so breeze dries leaves quickly after rain."
+    ],
+    "management": [
+      "Pull out, bag, and throw away infected plants right away in dry weather—never put them in home compost.",
+      "Check remaining tomato plants every day or two during cool, rainy weeks.",
+      "Ask a local farm advisor right away about protective sprays if late blight is nearby."
+    ],
+    "when_to_seek_help": "Report suspected late blight to your local farm extension office right away so nearby growers can protect their crops too.",
+    "source_urls": [
+      {
+        "title": "USABlight — Late Blight Portal",
+        "url": "https://usablight.org/"
+      },
+      {
+        "title": "Cornell — Tomato Late Blight",
+        "url": "https://vegetablemdonline.ppath.cornell.edu/factsheets/Tomato_LateBlt.htm"
+      },
+      {
+        "title": "NC State Extension — Tomato Late Blight",
+        "url": "https://content.ces.ncsu.edu/tomato-late-blight"
+      }
+    ]
+  },
+  "Tomato___Leaf_Mold": {
+    "disease_name": "Tomato Leaf Mold",
+    "crop": "Tomato",
+    "status": "diseased",
+    "symptoms": "Pale yellow blotches appear on the top of leaves, while the underside grows a soft olive-green or gray-purple velvety fuzz. Leaves eventually curl, dry up, and drop.",
+    "causes": [
+      "Caused by a fungus that loves warm, very humid, still air—most common in greenhouses or crowded tunnels.",
+      "Stagnant moist air (over 85% humidity) lets the velvety mold grow on leaf undersides.",
+      "Can survive on greenhouse frames, tools, and old plant debris."
+    ],
+    "prevention": [
+      "Choose tomato varieties bred to resist leaf mold.",
+      "In greenhouses or hoop houses, open vents and use fans to keep air moving and humidity down.",
+      "Space plants far enough apart so leaves do not overlap heavily."
+    ],
+    "management": [
+      "Trim lower side shoots and extra leaves to let fresh air pass through the plants.",
+      "Water only at the soil surface—never spray the leaves.",
+      "Clean greenhouse walls, stakes, and trays thoroughly at the end of the season."
+    ],
+    "when_to_seek_help": "Ask a greenhouse or vegetable advisor if leaves keep dropping fast even after opening vents and thinning leaves.",
+    "source_urls": [
+      {
+        "title": "University of Minnesota Extension — Tomato Leaf Mold",
+        "url": "https://extension.umn.edu/disease-management/leaf-mold-tomato"
+      },
+      {
+        "title": "Purdue — Tomato Leaf Mold",
+        "url": "https://vegcropshotline.org/article/leaf-mold-of-tomato/"
+      }
+    ]
+  },
+  "Tomato___Septoria_leaf_spot": {
+    "disease_name": "Tomato Septoria Leaf Spot",
+    "crop": "Tomato",
+    "status": "diseased",
+    "symptoms": "Lots of small round spots with dark brown borders and light gray-tan centers (often with tiny black dots inside). Usually starts on bottom leaves and works upward.",
+    "causes": [
+      "Caused by a fungus that lives through winter on old tomato stems, stakes, and weeds.",
+      "Rain or sprinklers splash soil and fungal spores onto lower leaves.",
+      "Warm, wet weather makes small spots multiply quickly."
+    ],
+    "prevention": [
+      "Wait 2 to 3 years before planting tomatoes in the same garden spot.",
+      "Spread straw or mulch around plants to stop dirt from splashing onto leaves.",
+      "Wash stakes, wire cages, and tools after each growing season."
+    ],
+    "management": [
+      "Snip off the lowest leaves that touch the ground or mulch.",
+      "Water gently at the plant base instead of using overhead sprinklers.",
+      "Pick off and bag spotted lower leaves on a dry day, and ask a garden center about protective sprays if wet weather lasts."
+    ],
+    "when_to_seek_help": "Ask a local garden advisor if more than half the leaves fall off, leaving tomatoes exposed to sunburn.",
+    "source_urls": [
+      {
+        "title": "Cornell — Tomato Septoria Leaf Spot",
+        "url": "https://vegetablemdonline.ppath.cornell.edu/factsheets/Tomato_Septoria.htm"
+      },
+      {
+        "title": "Missouri Extension — Septoria Leaf Spot",
+        "url": "https://extension.missouri.edu/publications/g6202"
+      }
+    ]
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+    "disease_name": "Tomato Spider Mites",
+    "crop": "Tomato",
+    "status": "diseased",
+    "symptoms": "Tiny yellow or white pinprick dots cover the top of leaves, with fine silky webs under the leaves or between stems. Badly affected leaves turn bronze, curl, and dry out.",
+    "causes": [
+      "Caused by tiny spider-like bugs (barely visible to the eye) sucking sap from the underside of leaves.",
+      "Hot, dry, dusty weather makes spider mites multiply very quickly.",
+      "Thirsty, heat-stressed plants or harsh bug sprays that kill helpful garden bugs make outbreaks worse."
+    ],
+    "prevention": [
+      "Water plants steadily during hot, dry spells so they do not get heat-stressed.",
+      "Avoid harsh all-purpose bug sprays that wipe out helpful ladybugs and predatory mites.",
+      "Keep dusty paths watered or mulched and pull dry weeds around the garden."
+    ],
+    "management": [
+      "Spray the undersides of leaves with a firm stream of plain water to wash off mites and webs.",
+      "Ask a garden store about gentle insecticidal soap or garden oil sprayed right under the leaves.",
+      "In greenhouses, helpful predatory mites can be released to eat spider mites naturally."
+    ],
+    "when_to_seek_help": "Ask a garden or farm advisor if webbing covers flower clusters and plant tops even after washing and gentle sprays.",
+    "source_urls": [
+      {
+        "title": "UC IPM — Spider Mites",
+        "url": "https://ipm.ucanr.edu/PMG/PESTNOTES/pn7405.html"
+      },
+      {
+        "title": "UF/IFAS Extension — Two-Spotted Spider Mite",
+        "url": "https://edis.ifas.ufl.edu/publication/IN307"
+      }
+    ]
+  },
+  "Tomato___Target_Spot": {
+    "disease_name": "Tomato Target Spot",
+    "crop": "Tomato",
+    "status": "diseased",
+    "symptoms": "Tiny brown pinhead spots grow into round brown spots with lighter centers, dark borders, and faint target rings. Spots can also show up on stems and tomatoes.",
+    "causes": [
+      "Caused by a fungus that survives in old tomato, pepper, or squash leftovers and spreads in warm, humid weather.",
+      "Thick, crowded leaves that stay damp for hours let the fungus spread easily.",
+      "Splashing water or wind carries spores to nearby healthy leaves."
+    ],
+    "prevention": [
+      "Give tomato plants generous spacing so air circulates and dries leaves quickly.",
+      "Avoid planting young tomatoes right next to older infected tomato or pepper plants.",
+      "Rotate crops and avoid planting tomatoes in the same spot for at least 2 years."
+    ],
+    "management": [
+      "Trim lower side shoots and leaves so air moves freely under the plant.",
+      "Water at the ground level and avoid touching plants when leaves are wet.",
+      "Ask a local garden advisor about protective sprays if warm, wet weather keeps spots spreading."
+    ],
+    "when_to_seek_help": "Ask a vegetable specialist if spots begin forming on green tomatoes or keep spreading quickly.",
+    "source_urls": [
+      {
+        "title": "UF/IFAS Extension — Tomato Target Spot",
+        "url": "https://edis.ifas.ufl.edu/publication/PP146"
+      },
+      {
+        "title": "Texas A&M Plant Clinic",
+        "url": "https://plantclinic.tamu.edu/"
+      }
+    ]
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "disease_name": "Tomato Yellow Leaf Curl Virus",
+    "crop": "Tomato",
+    "status": "diseased",
+    "symptoms": "Leaf edges curl upward like tiny cups, tissue between veins turns yellow, the plant stays short and bushy, and flowers drop off without making tomatoes.",
+    "causes": [
+      "Caused by a plant virus carried from plant to plant by tiny white bugs called whiteflies.",
+      "Can also arrive inside infected young plants bought from a nursery.",
+      "Warm weather helps whiteflies breed fast and spread the virus across the garden."
+    ],
+    "prevention": [
+      "Buy tomato seeds or starter plants marked as resistant to Yellow Leaf Curl Virus (TYLCV).",
+      "Check new plants carefully for tiny whiteflies under the leaves before bringing them into your garden.",
+      "Use fine insect netting over seedbeds or young plants where whiteflies are common."
+    ],
+    "management": [
+      "Pull out, bag, and throw away infected plants right away so whiteflies do not pick up the virus and spread it.",
+      "Hang yellow sticky traps near plants to watch for and catch whiteflies.",
+      "Ask a garden store about gentle insecticidal soap or garden oil for whiteflies under leaves."
+    ],
+    "when_to_seek_help": "Let a local farm advisor know if curled yellow plants show up for the first time in your area.",
+    "source_urls": [
+      {
+        "title": "UC IPM — Tomato Yellow Leaf Curl",
+        "url": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/"
+      },
+      {
+        "title": "UF/IFAS Extension — Yellow Leaf Curl Virus",
+        "url": "https://edis.ifas.ufl.edu/publication/IN811"
+      }
+    ]
+  },
+  "Tomato___Tomato_mosaic_virus": {
+    "disease_name": "Tomato Mosaic Virus",
+    "crop": "Tomato",
+    "status": "diseased",
+    "symptoms": "Leaves show patchy light-green and dark-green mottled patterns, may curl or look narrow and twisted, and the plant stays stunted.",
+    "causes": [
+      "Spread easily by touch—hands, dirty clippers, trays, or rubbing against a healthy plant after touching an infected one.",
+      "Can survive on dry plant bits, old tools, or even tobacco products.",
+      "Sometimes arrives inside untreated seeds or infected starter plants."
+    ],
+    "prevention": [
+      "Buy clean, virus-free seeds or tomato varieties labeled resistant to mosaic virus (look for 'T' or 'ToMV' on the packet).",
+      "Wash hands well with soap and water before touching young tomato plants (especially after touching tobacco).",
+      "Clean tools, pots, and trays with a mild bleach mix between uses."
+    ],
+    "management": [
+      "Carefully pull out and throw away infected plants, including roots—never put them in compost.",
+      "Do not touch healthy plants after handling sick ones without washing your hands and tools first.",
+      "Pull out related weeds (like wild nightshade) around the garden."
+    ],
+    "when_to_seek_help": "Ask a garden advisor or plant clinic if many newly bought seedlings show patchy green leaves.",
+    "source_urls": [
+      {
+        "title": "Cornell — Tomato Mosaic Virus",
+        "url": "https://vegetablemdonline.ppath.cornell.edu/factsheets/Tomato_ToMV.htm"
+      },
+      {
+        "title": "UC IPM — Tomato Mosaic",
+        "url": "https://ipm.ucanr.edu/agriculture/tomato/tomato-mosaic/"
+      }
+    ]
+  },
+  "Tomato___healthy": {
+    "disease_name": "Healthy Tomato Leaf",
+    "crop": "Tomato",
+    "status": "healthy",
+    "symptoms": "Wide, rich green leaves that feel firm and fresh, with no yellow mottling, watery blotches, target spots, or tiny webs.",
+    "causes": [
+      "Watering at the soil line, keeping leaves off the dirt with mulch and stakes, and good airflow keep tomato plants healthy.",
+      "Balanced soil nutrients help tomatoes fight off spots and grow strong fruit."
+    ],
+    "prevention": [
+      "Water steadily at the base of the plant using a drip hose or watering can instead of wetting the leaves.",
+      "Spread straw or garden mulch around the base to block weeds and stop soil splash.",
+      "Use stakes or cages and trim lower shoots so air moves freely through the plant."
+    ],
+    "management": [
+      "Look over plants twice a week for caterpillars, aphids, or early spots.",
+      "Keep soil nutrients balanced (including calcium) and water evenly so tomatoes do not rot at the bottom.",
+      "Wipe pruning snips clean between plants."
+    ],
+    "when_to_seek_help": "Ask a local garden advisor if plants suddenly droop at midday, fruit rots on the bottom, or leaves turn oddly mottled.",
+    "source_urls": [
+      {
+        "title": "Penn State Extension — Tomato Growing Guide",
+        "url": "https://extension.psu.edu/tomato-production"
+      },
+      {
+        "title": "Cornell — Tomato Care",
+        "url": "https://cvp.cals.cornell.edu/crop.php?id=36"
+      }
+    ]
+  }
+}

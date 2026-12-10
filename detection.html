@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check a Leaf — CropCare AI</title>
+  <meta name="description" content="Pick your crop and upload a clear leaf photo to check for plant diseases, see how much of the leaf is affected, and get simple causes and prevention tips.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23245C43'><path d='M12 2C6.5 2 2 6.5 2 12c0 3.6 1.9 6.8 4.8 8.5C6.3 19.3 6 17.7 6 16c0-5 3.5-9.3 8.3-10 1.2-.2 2.4-.1 3.5.2C17.2 4 14.8 2 12 2zm7.7 5.1C18.6 6.4 17.3 6 16 6c-4.4 0-8 3.6-8 8 0 1.5.4 3 1.2 4.2C10.1 19.3 11 20.3 12 21c5.5 0 10-4.5 10-10 0-1.4-.3-2.7-.8-3.9h-1.5z'/></svg>">
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-link" aria-label="CropCare AI Home">
+        <svg class="brand-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22C6.5 22 2 17.5 2 12c0-5.5 4.5-10 10-10 1.5 0 3 .3 4.3 1 1.2.7 2.3 1.6 3.1 2.7C20.6 7 21 8.5 21 10c0 6.6-5.4 12-12 12z"></path>
+          <path d="M12 2a10 10 0 0 1 10 10c0 5-3.5 9-8 10"></path>
+          <path d="M7 12c2.5-1 5.5 1 7.5 3"></path>
+          <path d="M11 7c1.5 2 1.5 5 0 7"></path>
+        </svg>
+        <span>CropCare AI</span>
+        <span class="brand-tag">Plant Helper</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="detection.html" class="nav-link active">Check a Leaf</a></li>
+          <li><a href="about.html" class="nav-link">How It Works</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="eyebrow-badge" id="serverStatusBadge" title="Leaf checker connection status">
+          <span class="badge-dot" style="width: 7px; height: 7px;"></span>
+          Ready
+        </span>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="detection.html" class="mobile-nav-link active">Check a Leaf</a></li>
+        <li><a href="about.html" class="mobile-nav-link">How It Works</a></li>
+      </ul>
+      <a href="detection.html" class="btn btn-primary mobile-nav-cta">Check a Leaf</a>
+    </div>
+  </header>
+
+  <main id="mainContent" class="section">
+    <div class="container">
+      
+      <!-- Page Header -->
+      <div class="section-header text-left" style="max-width: 800px; margin-bottom: 2.25rem;">
+        <div class="eyebrow">
+          <span class="eyebrow-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 14 14"></polyline>
+            </svg>
+            Leaf Health Checker
+          </span>
+        </div>
+        <h1 class="section-title" style="margin-bottom: 0.65rem;">Check your crop leaf</h1>
+        <p class="section-lead">
+          Choose your crop below, then upload a clear photo of a leaf to see if it is healthy or has a disease, along with simple causes and prevention tips.
+        </p>
+      </div>
+
+      <!-- STEP 1: Crop Selection Section -->
+      <section class="crop-selector-card" id="cropSelectorSection" aria-labelledby="cropStepHeading">
+        <div class="step-header-label">
+          <div class="step-number-badge" id="cropStepHeading">
+            <span class="step-num-circle">1</span>
+            <span>Pick Your Crop</span>
+          </div>
+          <div class="selected-crop-indicator empty" id="selectedCropIndicator">
+            <span>No crop picked yet</span>
+          </div>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">
+          Tap the plant you want to check:
+        </p>
+
+        <!-- 14 Selectable Crop Tiles -->
+        <div class="crops-grid" role="radiogroup" aria-label="Selectable crop categories">
+          
+          <!-- Apple -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Apple" data-classes="4 checks">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2c1 2 2 3 3 3"></path>
+                <path d="M12 5c-3-2-6 0-7 3-1.5 4.5 1 12 7 12s8.5-7.5 7-12c-1-3-4-5-7-3z"></path>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Apple</div>
+            <div class="crop-tile-classes">4 checks</div>
+          </div>
+
+          <!-- Blueberry -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Blueberry" data-classes="Healthy check">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="14" r="5"></circle>
+                <circle cx="15" cy="10" r="4.5"></circle>
+                <path d="M9 13l2-2"></path>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Blueberry</div>
+            <div class="crop-tile-classes">Healthy check</div>
+          </div>
+
+          <!-- Cherry -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Cherry" data-classes="2 checks">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7" cy="17" r="4"></circle>
+                <circle cx="17" cy="16" r="4"></circle>
+                <path d="M7 13c1-6 8-9 10-10"></path>
+                <path d="M17 12c-1-5-6-7-8-8"></path>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Cherry</div>
+            <div class="crop-tile-classes">2 checks</div>
+          </div>
+
+          <!-- Corn (Maize) -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Corn (Maize)" data-classes="4 checks">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 20c0-6 4-15 4-15s4 9 4 15"></path>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+                <line x1="9" y1="16" x2="15" y2="16"></line>
+                <line x1="10" y1="8" x2="14" y2="8"></line>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Corn (Maize)</div>
+            <div class="crop-tile-classes">4 checks</div>
+          </div>
+
+          <!-- Grape -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Grape" data-classes="4 checks">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="9" r="2.5"></circle>
+                <circle cx="15" cy="9" r="2.5"></circle>
+                <circle cx="12" cy="13.5" r="2.5"></circle>
+                <circle cx="8" cy="15" r="2.5"></circle>
+                <circle cx="16" cy="15" r="2.5"></circle>
+                <circle cx="12" cy="19" r="2"></circle>
+                <path d="M12 7V3c2 0 3-1 3-1"></path>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Grape</div>
+            <div class="crop-tile-classes">4 checks</div>
+          </div>
+
+          <!-- Orange -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Orange" data-classes="1 check">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 5V2"></path>
+                <path d="M12 2c2 1 3 3 2 4"></path>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Orange</div>
+            <div class="crop-tile-classes">1 check</div>
+          </div>
+
+          <!-- Peach -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Peach" data-classes="2 checks">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4c-4-2-8 1-8 6 0 6 5 11 8 11s8-5 8-11c0-5-4-8-8-6z"></path>
+                <path d="M12 4v16"></path>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Peach</div>
+            <div class="crop-tile-classes">2 checks</div>
+          </div>
+
+          <!-- Bell Pepper -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Bell Pepper" data-classes="2 checks">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v4"></path>
+                <path d="M7 7c-2 0-3 2-3 5 0 5 2 9 5 9s3-3 3-5"></path>
+                <path d="M17 7c2 0 3 2 3 5 0 5-2 9-5 9s-3-3-3-5"></path>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Bell Pepper</div>
+            <div class="crop-tile-classes">2 checks</div>
+          </div>
+
+          <!-- Potato -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Potato" data-classes="3 checks">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 13c0-4 3-7 7-7s7 3 7 6-2 8-6 8-8-3-8-7z"></path>
+                <circle cx="10" cy="11" r="0.8" fill="currentColor"></circle>
+                <circle cx="14" cy="14" r="0.8" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Potato</div>
+            <div class="crop-tile-classes">3 checks</div>
+          </div>
+
+          <!-- Raspberry -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Raspberry" data-classes="Healthy check">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="14" r="6"></circle>
+                <path d="M9 8l3-3 3 3"></path>
+                <circle cx="10" cy="13" r="1.5"></circle>
+                <circle cx="14" cy="13" r="1.5"></circle>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Raspberry</div>
+            <div class="crop-tile-classes">Healthy check</div>
+          </div>
+
+          <!-- Soybean -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Soybean" data-classes="Healthy check">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 19c6-1 12-6 14-14-6 1-12 6-14 14z"></path>
+                <circle cx="10" cy="14" r="1.5"></circle>
+                <circle cx="14" cy="10" r="1.5"></circle>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Soybean</div>
+            <div class="crop-tile-classes">Healthy check</div>
+          </div>
+
+          <!-- Squash -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Squash" data-classes="1 check">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4v2"></path>
+                <path d="M6 14c0-4 2.5-6 6-6s6 2 6 6-2.5 6-6 6-6-2-6-6z"></path>
+                <path d="M9 8c-1 2-1 4-1 6s0 4 1 6"></path>
+                <path d="M15 8c1 2 1 4 1 6s0 4-1 6"></path>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Squash</div>
+            <div class="crop-tile-classes">1 check</div>
+          </div>
+
+          <!-- Strawberry -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Strawberry" data-classes="2 checks">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 6c2-2 8-2 10 0 2 3 1 10-5 15C6 16 5 9 7 6z"></path>
+                <path d="M10 4l2 3 2-3"></path>
+                <circle cx="10" cy="11" r="0.7" fill="currentColor"></circle>
+                <circle cx="14" cy="11" r="0.7" fill="currentColor"></circle>
+                <circle cx="12" cy="15" r="0.7" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Strawberry</div>
+            <div class="crop-tile-classes">2 checks</div>
+          </div>
+
+          <!-- Tomato -->
+          <div class="crop-tile" role="radio" aria-checked="false" tabindex="0" data-crop="Tomato" data-classes="10 checks">
+            <div class="crop-tile-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="crop-tile-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="14" r="7.5"></circle>
+                <path d="M12 6.5V3"></path>
+                <path d="M12 6.5l-3-2M12 6.5l3-2M12 6.5l-2 2M12 6.5l2 2"></path>
+              </svg>
+            </div>
+            <div class="crop-tile-name">Tomato</div>
+            <div class="crop-tile-classes">10 checks</div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STEP 2: Image Upload Section -->
+      <div class="detection-layout" id="uploadSection">
+        
+        <!-- Left: Upload & Preview Card -->
+        <div class="upload-card">
+          
+          <div class="step-header-label">
+            <div class="step-number-badge">
+              <span class="step-num-circle">2</span>
+              <span>Upload a Leaf Photo</span>
+            </div>
+          </div>
+
+          <!-- Drag & Drop Zone -->
+          <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload leaf photo by dropping file here or clicking to choose">
+            <input type="file" id="leafFileInput" accept=".jpg,.jpeg,.png,.webp" aria-label="Choose leaf photo">
+            
+            <div class="drop-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+
+            <div class="drop-title">Drop your leaf photo here</div>
+            <div class="drop-hint">Choose a clear, close-up picture of one leaf.</div>
+            
+            <div class="drop-browse-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Choose Photo</span>
+            </div>
+
+            <div class="drop-formats">
+              <span>Works with JPG, PNG, or WEBP photos (up to 12 MB)</span>
+            </div>
+          </div>
+
+          <!-- Quick Sample Specimen Picker -->
+          <div class="sample-picker-box">
+            <div class="sample-picker-info">
+              <img src="assets/images/sample-leaf.jpg" alt="Example photo of a tomato leaf with spots" class="sample-thumbnail" width="44" height="44">
+              <div>
+                <div class="sample-text-title">Want to try an example?</div>
+                <div class="sample-text-sub">Loads a sample tomato leaf photo so you can test it out</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="loadSampleBtn">
+              <span>Try Sample</span>
+            </button>
+          </div>
+
+          <!-- Image Preview Card -->
+          <div class="preview-card" id="previewCard" aria-live="polite">
+            <div class="preview-header">
+              <div class="preview-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Photo Ready</span>
+              </div>
+              <button type="button" class="btn-remove-image" id="removeImageBtn" aria-label="Remove or change photo">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+                <span>Change Photo</span>
+              </button>
+            </div>
+
+            <div class="preview-media-container">
+              <img src="" alt="Your selected leaf photo" id="previewImg" class="preview-img" width="100" height="100">
+              <div class="preview-metadata">
+                <div class="meta-filename" id="previewFilename">photo.jpg</div>
+                <div class="meta-details">
+                  <span class="meta-pill" id="previewFilesize">0 KB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Bar (Active ONLY after BOTH crop and image selected) -->
+          <div class="analyze-action-bar">
+            <button type="button" class="btn btn-primary btn-lg" id="analyzeBtn" disabled aria-disabled="true">
+              <span>Check Leaf Health</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <div class="analyze-prereq-hint" id="analyzePrereqHint">
+              Pick a crop above and upload a leaf photo to start checking.
+            </div>
+          </div>
+
+          <!-- Status / Error Notice -->
+          <div class="status-feedback-container" id="statusFeedbackContainer"></div>
+
+        </div>
+
+        <!-- Right: Simple Photo Tips -->
+        <aside class="guidelines-card" aria-labelledby="guidelinesHeading">
+          <h2 id="guidelinesHeading" class="guidelines-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary);" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span>Tips for a Clear Photo</span>
+          </h2>
+          
+          <ul class="guidelines-list">
+            <li class="guidelines-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <div>
+                <strong>Focus on one leaf:</strong> Hold the camera close so the leaf fills most of the photo and looks sharp.
+              </div>
+            </li>
+            <li class="guidelines-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <div>
+                <strong>Use a plain background:</strong> Place the leaf on a simple surface without lots of other leaves or dirt behind it.
+              </div>
+            </li>
+            <li class="guidelines-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <div>
+                <strong>Use soft daylight:</strong> Take the photo in good natural light and avoid strong sun glare or flash reflections.
+              </div>
+            </li>
+          </ul>
+        </aside>
+
+      </div>
+
+      <!-- Prediction Results Area -->
+      <section class="results-section" id="resultsSection" aria-live="polite" aria-labelledby="resultsHeading">
+        <div class="result-card">
+          
+          <div class="result-header">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 0.25rem;">Your Result</div>
+              <h2 id="resultsHeading" class="result-header-title">Leaf Health Report</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="analyzeAnotherBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>Check Another Leaf</span>
+            </button>
+          </div>
+
+          <div class="result-grid">
+            
+            <!-- Result Image Preview -->
+            <div class="result-image-box">
+              <img src="" alt="Checked leaf photo" id="resultImage" width="240" height="224">
+            </div>
+
+            <!-- Result Detailed Readout -->
+            <div class="result-details-box">
+              
+              <!-- Primary Diagnosis Banner -->
+              <div class="primary-diagnosis-banner">
+                <div class="result-tag-row">
+                  <span class="crop-badge" id="resultCropBadge">Crop: Selected</span>
+                  <span class="consensus-badge" id="resultConsensusBadge">Match Found</span>
+                </div>
+                <div class="diagnosis-name" id="resultDiagnosisName">Condition Name</div>
+                
+                <div class="diagnosis-metric-row">
+                  <div class="metric-pill">
+                    <span>How sure we are:</span>
+                    <span class="metric-pill-strong" id="resultConfidenceValue">0.0%</span>
+                  </div>
+                  <div class="confidence-bar-wrap" aria-label="Match certainty bar">
+                    <div class="confidence-bar-fill" id="resultConfidenceFill" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Uncertainty Notice Banner (shown only if unsure) -->
+              <div id="uncertaintyAlertContainer" style="display: none;" role="alert" aria-live="polite"></div>
+
+              <!-- How Much of the Leaf Is Affected -->
+              <div class="severity-assessment-card">
+                <div class="severity-header">
+                  <div class="severity-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                      <polyline points="2 17 12 22 22 17"></polyline>
+                      <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>How Much of the Leaf Is Affected</span>
+                  </div>
+                  <span class="severity-status-badge" id="severityStatusBadge">Leaf Check</span>
+                </div>
+                
+                <!-- Visual Leaf Color Bar -->
+                <div class="foliar-segmented-container" id="foliarSegmentedContainer">
+                  <div class="foliar-bar-labels">
+                    <span class="foliar-lbl healthy">Healthy Green (<span id="foliarHealthyPct">--</span>%)</span>
+                    <span class="foliar-lbl chlorosis">Yellowing (<span id="foliarChlorosisPct">--</span>%)</span>
+                    <span class="foliar-lbl necrosis">Brown / Damaged (<span id="foliarNecrosisPct">--</span>%)</span>
+                  </div>
+                  <div class="foliar-stacked-bar" role="progressbar" aria-label="Leaf surface condition">
+                    <div class="foliar-seg foliar-seg-healthy" id="foliarSegHealthy" style="width: 100%;" title="Healthy Green"></div>
+                    <div class="foliar-seg foliar-seg-chlorosis" id="foliarSegChlorosis" style="width: 0%;" title="Yellowing"></div>
+                    <div class="foliar-seg foliar-seg-necrosis" id="foliarSegNecrosis" style="width: 0%;" title="Brown or Damaged"></div>
+                  </div>
+                </div>
+
+                <div class="severity-metrics-row" id="severityMetricsRow">
+                  <div class="sev-metric-box">
+                    <div class="sev-metric-num" id="sevTotalAffected">--%</div>
+                    <div class="sev-metric-label">Leaf Affected</div>
+                  </div>
+                  <div class="sev-metric-box">
+                    <div class="sev-metric-num" id="sevSeverityLevel">--</div>
+                    <div class="sev-metric-label">Condition Level</div>
+                  </div>
+                  <div class="sev-metric-box">
+                    <div class="sev-metric-num" id="sevLesionDensity">--</div>
+                    <div class="sev-metric-label">Spots Found</div>
+                  </div>
+                </div>
+
+                <p class="severity-desc" id="severityAssessmentDesc">
+                  Shows how much of the leaf looks healthy green compared to yellow or brown spots.
+                </p>
+              </div>
+
+              <!-- Simple Causes, Signs & Prevention Guidance -->
+              <div class="guidance-card" id="diseaseGuidanceContainer" style="display: none;" role="region" aria-label="Causes and Prevention Tips">
+                <!-- Dynamically rendered by js/detection.js -->
+              </div>
+
+              <!-- Other Possibilities -->
+              <div class="top-predictions-box" id="topPredictionsBox">
+                <div class="top-pred-title">
+                  <span>Other Possibilities</span>
+                  <span style="font-size: 0.75rem; font-weight: 500; color: var(--color-text-muted);">Match Likelihood</span>
+                </div>
+                <ul class="top-pred-list" id="topPredictionsList">
+                  <!-- Populated by JavaScript -->
+                </ul>
+              </div>
+
+              <!-- Friendly Reminder -->
+              <div class="academic-disclaimer-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <div>
+                  <strong>Friendly Reminder:</strong> This result is a helpful first guide based on your leaf photo. Always check with a local farm advisor or garden expert before applying strong chemical sprays.
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-link">
+            <svg class="brand-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22C6.5 22 2 17.5 2 12c0-5.5 4.5-10 10-10 1.5 0 3 .3 4.3 1 1.2.7 2.3 1.6 3.1 2.7C20.6 7 21 8.5 21 10c0 6.6-5.4 12-12 12z"></path>
+              <path d="M12 2a10 10 0 0 1 10 10c0 5-3.5 9-8 10"></path>
+              <path d="M7 12c2.5-1 5.5 1 7.5 3"></path>
+            </svg>
+            <span>CropCare AI</span>
+          </a>
+          <p>A simple, easy-to-use tool to help spot leaf diseases early and share everyday tips to protect your plants.</p>
+        </div>
+        <div class="footer-nav-col">
+          <h4 class="footer-title">Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="detection.html">Check a Leaf</a></li>
+            <li><a href="about.html">How It Works</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h4 class="footer-title">Helpful Info</h4>
+          <ul class="footer-links">
+            <li><a href="about.html#steps">3 Easy Steps</a></li>
+            <li><a href="about.html#crops">Supported Crops</a></li>
+            <li><a href="about.html#photo-tips">Photo Tips</a></li>
+            <li><a href="about.html#good-to-know">Good to Know</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-disclaimer">
+          <strong>Friendly Reminder:</strong> CropCare AI is an informational helper for checking plant leaves. Always ask a local farm advisor or garden specialist before applying chemical sprays.
+        </p>
+        <p class="footer-copy">&copy; 2026 CropCare AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/detection.js"></script>
+</body>
+</html>

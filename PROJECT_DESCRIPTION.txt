@@ -1,0 +1,596 @@
+================================================================================
+CROPCARE AI — PROJECT DESCRIPTION, ARCHITECTURE, WORKFLOW & IMPLEMENTATION GUIDE
+Vision-Based Crop Disease Diagnosis and Quantitative Severity Assessment
+Academic Capstone Research & Precision Agriculture Decision Support System
+================================================================================
+
+TABLE OF CONTENTS:
+1. Executive Summary & Project Purpose
+2. Core Technologies & Technical Stack
+3. File & Repository Structure
+4. End-to-End Operational Workflow
+5. Detailed Subsystem Implementations
+   5.1. Dual-Branch Diagnostic Inference Engine
+   5.2. MobileNetV2 Deep Learning Branch (with TTA & Calibration)
+   5.3. Agronomic Computer Vision Heuristic Feature Engine
+   5.4. Dynamic Hybrid Consensus Arbiter
+   5.5. Quantitative Foliar Severity Assessment
+   5.6. Cautious Uncertainty & Ambiguous Prediction Advisory
+   5.7. Integrated Pest Management (IPM) & Prevention Knowledge Base
+   5.8. Full 38-Class Model Diagnostic & Audit Drawer
+   5.9. Client-Side Upload & Academic Integrity Architecture
+   5.10. Windows Console Stream Resilience (Errno 22 Fix)
+   5.11. Model Evaluation & Benchmarking Harness
+6. Chronological Log of New Changes & Enhancements Made
+7. Supported Host Crops & 38-Class Catalog
+8. Local Installation, Execution & Reproduction Guide
+9. Academic Ethics & Practical Agricultural Disclaimer
+
+================================================================================
+1. EXECUTIVE SUMMARY & PROJECT PURPOSE
+================================================================================
+Plant pathogens cause an estimated 20% to 40% loss of global agricultural crop 
+yields annually, threatening food security and farmer livelihoods worldwide. 
+Traditional diagnosis relies on visual field inspection by experienced 
+agronomists, which is labor-intensive, scarce in remote rural regions, and prone 
+to subjective diagnostic variance.
+
+CropCare AI is an engineering capstone and research platform that combines deep 
+learning convolutional neural networks with botanical computer vision heuristics. 
+The system delivers:
+1. Accurate, leaf-level disease diagnosis across 14 major agricultural crops 
+   and 38 phytopathological conditions.
+2. Quantitative foliar severity assessment measuring visible necrotic, chlorotic, 
+   rust pustule, and powdery bloom areas relative to healthy vegetative canopy.
+3. Algorithmic protection against neural network overfitting on laboratory 
+   benchmark datasets (e.g., PlantVillage) via an agronomic consensus arbiter.
+4. Actionable, university-extension-verified Integrated Pest Management (IPM) 
+   and preventative cultural recommendations.
+5. Strict adherence to scientific integrity: probabilities and severity metrics 
+   are never simulated or fabricated on the client side.
+
+================================================================================
+2. CORE TECHNOLOGIES & TECHNICAL STACK
+================================================================================
+BACKEND (Inference Engine & API):
+- Language: Python 3.9+ / 3.10+ / 3.11+
+- Web Framework: Flask 2.3+ (RESTful API, route routing, static hosting)
+- Cross-Origin Resource Sharing: Flask-CORS 4.0+ (with Private Network Access support)
+- Deep Learning Framework: TensorFlow / Keras 2.15+
+- Computer Vision & Numerical Processing:
+  * NumPy 1.24+: Vectorized matrix calculations, color space transformations, 
+    Laplacian gradient processing, and statistics.
+  * Pillow (PIL) 10.0+: Image decoding, spatial transformations, aspect ratio 
+    preservation, and resizing.
+  * SciPy (scipy.ndimage): Morphological segmentation, hole filling, lesion 
+    clustering, connected component labeling, and radial edge filtering.
+
+FRONTEND (Web Application & User Interface):
+- Markup: Semantic HTML5 with accessibility attributes (ARIA roles, live regions)
+- Styling: Custom Vanilla CSS3 (no external heavyweight frameworks):
+  * Modern agricultural color palette (Forest Green #245C43, Soft Sage #E8F0E7, 
+    Off-White Canvas #F8F8F3, Slate #202A23, Amber Alert #D97706)
+  * CSS Custom Properties (Design tokens for spacing, typography, elevation)
+  * Responsive layout using CSS Grid and Flexbox
+  * Micro-animations, progress bars, and segmented severity meter bars
+- Typography: Plus Jakarta Sans & Manrope (Google Fonts)
+- Scripting: Vanilla Modern JavaScript (ES6+ async/await, Fetch API, DOM API, 
+  custom event handling, zero external runtime library dependencies)
+
+================================================================================
+3. FILE & REPOSITORY STRUCTURE
+================================================================================
+CropDiseaseDiagnosis/
+│
+├── index.html                  # Landing page (Hero banner, trust indicators,
+│                               # features, step overview, CTA, responsive footer)
+├── detection.html              # Diagnostic workstation (14-crop selector, drag-
+│                               # and-drop upload, dual-branch results, severity meter,
+│                               # IPM recommendations, and 38-class audit drawer)
+├── about.html                  # Research documentation (Academic background,
+│                               # MobileNetV2 architecture, 38-class catalog,
+│                               # severity formulas, and laboratory dataset limitations)
+│
+├── css/
+│   └── styles.css              # Master design system stylesheet with complete
+│                               # responsive styling, tokens, cards, and animations
+│
+├── js/
+│   ├── main.js                 # Global navigation, mobile drawer, scroll animations
+│   └── detection.js            # Frontend diagnostic controller, file validation,
+│                               # dual-requirement button locking, API communication,
+│                               # offline fallback handler, and dynamic DOM rendering
+│
+├── assets/
+│   └── images/
+│       ├── hero-leaf.jpg       # Authentic high-resolution crop leaf imagery
+│       ├── farm-field.jpg      # Precision agricultural crop rows
+│       └── sample-leaf.jpg     # Botanical test specimen (Tomato Early Blight)
+│
+├── app.py                      # Flask backend API server, model manager,
+│                               # SafeStreamWrapper for Windows console, TTA logic,
+│                               # temperature calibration, and prediction endpoint
+├── heuristics.py               # Agronomic computer vision heuristic engine:
+│                               # foliar segmentation, colorimetry (ExG, Chlorosis,
+│                               # Necrosis, Bloom, Rust), concentric target ring
+│                               # detector, and hybrid consensus arbiter
+├── evaluate_model.py           # Standalone model evaluation & benchmarking CLI:
+│                               # calculates Precision, Recall, F1, Accuracy,
+│                               # confusion matrices, and confusion pair analysis
+│
+├── crop_disease_model.keras    # Trained MobileNetV2 Keras model (38 classes)
+├── class_names.json            # 38 PlantVillage target class labels
+├── disease_guidance.json       # 1,043-line verified agronomic knowledge base
+│                               # (symptoms, prevention, IPM, extension sources)
+├── requirements.txt            # Python dependencies (flask, tensorflow, pillow, etc.)
+├── README.md                   # Repository overview and setup guide
+└── PROJECT_DESCRIPTION.txt     # (This file) Complete comprehensive documentation
+
+================================================================================
+4. END-TO-END OPERATIONAL WORKFLOW
+================================================================================
+The complete user and data processing lifecycle follows a 7-stage workflow:
+
+STAGE 1: Host Crop Selection (Client UI)
+- The user selects their target crop from an interactive 14-tile grid 
+  (Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Bell Pepper, Potato, 
+  Raspberry, Soybean, Squash, Strawberry, Tomato).
+- The selected crop name and corresponding class count are captured in state.
+- Selecting a crop updates the UI indicator and resets any previous results.
+
+STAGE 2: Specimen Upload & Client-Side Validation (Client UI)
+- The user uploads an image via drag-and-drop, standard file picker, or by 
+  clicking the "Use Botanical Sample Specimen" quick test button.
+- Client-side validation checks:
+  * MIME type validity (JPEG, PNG, WebP)
+  * File size constraints (strictly enforced <= 12 MB)
+  * Dimensions & aspect ratio extraction via HTML5 Image() object
+- Dual-Requirement Lock: The "Analyze Leaf" button is enabled ONLY when BOTH 
+  a crop category and a valid leaf image are selected.
+
+STAGE 3: Asynchronous API Dispatch (HTTP POST /api/predict)
+- The client constructs a multipart/form-data payload containing:
+  * 'file': Raw binary image data
+  * 'crop': Canonical crop string (e.g., "Tomato", "Apple")
+- Dispatches a POST request to http://localhost:5000/api/predict with an 
+  AbortController timeout (20 seconds).
+- Academic Integrity Offline Fallback: If the backend is unreachable or 
+  model is not loaded, the UI displays a detailed offline card with terminal 
+  commands (`python app.py`) instead of fabricating fake diagnosis.
+
+STAGE 4: Dual-Branch Backend Analysis (Flask Server)
+- The backend verifies inputs, resolves crop aliases to model indices, and 
+  forks the input image into two independent evaluation branches:
+  * Branch 1 (Deep Learning):
+    - Generates 5 Test-Time Augmentation (TTA) views (original, horizontal flip, 
+      vertical flip, 5% center-crop, 180° rotation).
+    - Resizes to 224x224 RGB, applies MobileNetV2 preprocess_input ([-1, 1] scaling).
+    - Runs model.predict() across all 5 spatial views; averages probabilities.
+    - Evaluates TTA spatial variance (sigma) to flag orientation sensitivity.
+    - Applies Softmax Temperature Scaling (T = 1.40) to soften peaked overconfidence.
+  * Branch 2 (Agronomic Heuristics):
+    - Segments vegetative canopy from laboratory or countertop background.
+    - Measures colorimetric indices: Excess Green (ExG), Chlorosis, Necrosis, 
+      Fungal Bloom, and Rust Pustule Chroma.
+    - Computes Concentric Bullseye / Target Ring Index using 2D Laplacian edge 
+      gradients across lesion zones.
+    - Labels connected necrotic lesion clusters (micro-spots vs diffuse blotches).
+    - Computes crop-specific rule-based heuristic evidence scores.
+
+STAGE 5: Dynamic Hybrid Consensus Arbitration
+- The Hybrid Consensus Arbiter compares Branch 1 (ML) and Branch 2 (Heuristics).
+- Applies agronomic weighting (default 55% ML / 45% Heuristics).
+- Evaluates Agronomic Override Rules:
+  * Pristine healthy leaf (>88% green, <2% necrosis): Boosts heuristic weight to 75%.
+  * Concentric Target Rings (>0.65 score): Overrules overfitted labels (such as 
+    Tomato Leaf Mold) in favor of Early Blight (Alternaria solani).
+  * Powdery Bloom (>12% bloom area): Confirms Powdery Mildew.
+- Outputs primary diagnosis, consensus status, and a human-readable explanation.
+
+STAGE 6: Severity Quantification & Uncertainty Screening
+- Evaluates statistical confidence:
+  * Low confidence flag if top consensus score < 50% (configurable threshold).
+  * Ambiguity flag if gap between #1 and #2 candidate within crop < 10%.
+- Calculates quantitative foliar severity:
+  Severity (%) = (Diseased Area / Total Leaf Surface Area) * 100
+- Classifies into 5 developmental stages (Healthy, Stage 1 Mild, Stage 2 Moderate, 
+  Stage 3 Severe, Stage 4 Critical Defoliation Risk).
+- Retrieves verified agronomic recommendations from `disease_guidance.json`.
+
+STAGE 7: Diagnostic Presentation & Audit Rendering (Client UI)
+- The client receives the JSON payload and dynamically updates:
+  1. Primary diagnosis card with animated confidence meter.
+  2. Consensus badge (Dual-Branch Agreement, Heuristic-Refined ML Overfit, etc.).
+  3. Decision explanation callout detailing arbiter rationale.
+  4. Dual-branch comparative audit cards (ML vs Heuristics).
+  5. Amber Cautious Uncertainty Notice (if low confidence or ambiguous).
+  6. Quantitative foliar severity section with 3-segment color-coded visual bar.
+  7. Top-5 alternative ranked predictions within the host crop.
+  8. Prevention & Integrated Pest Management guide with clickable extension links.
+  9. Collapsible 38-class diagnostic drawer listing all output neurons.
+
+================================================================================
+5. DETAILED SUBSYSTEM IMPLEMENTATIONS
+================================================================================
+
+--------------------------------------------------------------------------------
+5.1. DUAL-BRANCH DIAGNOSTIC INFERENCE ENGINE
+--------------------------------------------------------------------------------
+Convolutional neural networks trained purely on laboratory benchmarks 
+(such as PlantVillage) are susceptible to shortcut learning and overfitting—often 
+relying on leaf outline contours or background tint rather than true pathological 
+biomarkers. CropCare AI solves this by operating a dual-branch architecture:
+1. Deep Learning Branch: Pattern recognition of complex non-linear textures.
+2. Agronomic Heuristics Branch: Deterministic botanical computer vision measuring 
+   physical tissue degradation (chlorosis, necrosis, spores, target rings).
+
+--------------------------------------------------------------------------------
+5.2. MOBILENETV2 DEEP LEARNING BRANCH (WITH TTA & CALIBRATION)
+--------------------------------------------------------------------------------
+- Architecture: MobileNetV2 with inverted residual bottlenecks and linear 
+  projections (~3.4 million parameters), trained on 38 PlantVillage classes.
+- Test-Time Augmentation (TTA):
+  Standard models often produce fluctuating predictions if a leaf is tilted. 
+  Our pipeline feeds 5 augmented perspectives into the model:
+  1. Original image
+  2. Horizontal reflection (flip left-right)
+  3. Vertical reflection (flip top-bottom)
+  4. Center crop (5% boundary removal)
+  5. 180° rotation
+  The predictions are averaged, reducing orientation variance and smoothing noise.
+- TTA Variance Tracking: Calculates the standard deviation of predictions across 
+  the 5 views; values > 0.08 trigger a spatial variance warning in the UI.
+- Softmax Temperature Scaling:
+  Raw neural networks frequently output overconfident probabilities (e.g. 99.9%) 
+  even when erroneous. We apply temperature scaling (T = 1.40):
+  P_calibrated_i = exp(log(P_raw_i) / T) / sum(exp(log(P_raw_j) / T))
+  This calibrates probabilities to better reflect statistical uncertainty.
+
+--------------------------------------------------------------------------------
+5.3. AGRONOMIC COMPUTER VISION HEURISTIC FEATURE ENGINE (heuristics.py)
+--------------------------------------------------------------------------------
+The heuristics engine runs deterministic image analysis in pure NumPy / SciPy:
+1. Foliar Canopy Segmentation:
+   - Evaluates Saturation (S) and Value (V) in HSV color space to remove neutral 
+     grey, white, or black background surfaces (common in laboratory setups).
+   - Applies morphological hole-filling (`scipy.ndimage.binary_fill_holes`) 
+     to capture the entire leaf blade.
+2. Colorimetric Biomarkers:
+   - Excess Green Index: ExG = 2*G - R - B (evaluates healthy vegetative canopy).
+   - Chlorosis Index: Identifies yellowing tissue, veinal chlorosis, and viral mosaics.
+   - Necrosis Index: Isolates brown, black, and desiccated dead cell tissue.
+   - Fungal Bloom Index: Identifies white/ashy mycelium (powdery mildew, leaf mold).
+   - Rust Pustule Chroma: Detects orange-cinnamon urediniospore pustules.
+3. Morphological & Texture Signatures:
+   - Concentric Target Ring Detector: Early Blight (Alternaria solani) causes 
+     distinctive bullseye target patterns with concentric ridges. The engine 
+     computes 2D Laplacian edge gradients within necrotic and chlorotic zones. 
+     A high Laplacian gradient density combined with moderate lesion size yields 
+     a high Target Ring Index (0.00 to 1.00).
+   - Connected Component Lesion Labeling: Uses `scipy.ndimage.label` to count 
+     discrete lesion clusters and calculate maximum lesion percentage. This 
+     distinguishes micro-spotting (e.g., Septoria, Bacterial Spot) from diffuse 
+     macro-blotches (Late Blight).
+
+--------------------------------------------------------------------------------
+5.4. DYNAMIC HYBRID CONSENSUS ARBITER
+--------------------------------------------------------------------------------
+Implemented in `heuristics.py::evaluate_hybrid_consensus`:
+- Combines calibrated ML probabilities (P_ml) with heuristic evidence (P_heur).
+- Dynamically adjusts fusion weights:
+  * Default: 55% ML, 45% Heuristics
+  * Clean Healthy Override: 25% ML, 75% Heuristics (when leaf >88% green, <2% necrosis)
+  * Target Ring Override: 25% ML, 75% Heuristics (when Target Ring Index >= 0.65)
+  * Powdery Bloom Override: 30% ML, 70% Heuristics (when Bloom area >= 12%)
+- Assigns transparent consensus status badges:
+  * "Dual-Branch Consensus" (FULL_CONSENSUS): Both branches independently agree.
+  * "Heuristic-Refined ML Overfit" (HEURISTIC_REFINED): Overrules raw ML misclassifications.
+  * "Neural Network Dominant" (ML_DOMINANT): Deep learning features are primary.
+  * "Hybrid Ensemble" (BALANCED_ENSEMBLE): Balanced synthesis across candidates.
+- Generates a plain-English explanation describing the exact evidence for the decision.
+
+--------------------------------------------------------------------------------
+5.5. QUANTITATIVE FOLIAR SEVERITY ASSESSMENT
+--------------------------------------------------------------------------------
+Standard classifiers only output a categorical label ("Tomato Early Blight"). 
+CropCare AI quantifies infection severity using the formula:
+Severity (%) = ( Total Diseased Foliar Area / Total Leaf Surface Area ) * 100
+where Total Diseased Area = Chlorosis + Necrosis + Fungal Bloom + Rust Pustules.
+
+Severity Staging Hierarchy:
+- None: Total Diseased Area < 2.5% (Healthy Specimen)
+- Stage 1 (Mild): 2.5% to 10.0% (Early foliar lesions)
+- Stage 2 (Moderate): 10.0% to 25.0% (Symptom progression across canopy)
+- Stage 3 (Severe): 25.0% to 50.0% (Extensive foliar necrosis & chlorosis)
+- Stage 4 (Critical): >= 50.0% (Critical defoliation & crop loss risk)
+
+Frontend UI Rendering:
+- Displays a multi-colored segmented horizontal bar:
+  [ Green (Healthy %) | Amber (Chlorosis %) | Crimson (Necrosis %) ]
+- Shows numerical percentages, cluster counts, and actionable guidance.
+
+--------------------------------------------------------------------------------
+5.6. CAUTIOUS UNCERTAINTY & AMBIGUOUS PREDICTION ADVISORY
+--------------------------------------------------------------------------------
+To protect farmers from misdiagnosis:
+- Provisional Confidence Threshold: 0.50 (50%). Flagged if top score < 50%.
+- Ambiguity Margin Threshold: 0.10 (10%). Flagged if (Score #1 - Score #2) < 10%.
+- When triggered, renders a prominent amber alert card:
+  * Informs the user that upper leaf surface symptoms are statistically ambiguous.
+  * Advises inspecting the underside of leaves for sporulation or contacting extension.
+  * States clearly that the 50% cutoff is a provisional operational research setting.
+
+--------------------------------------------------------------------------------
+5.7. INTEGRATED PEST MANAGEMENT (IPM) & PREVENTION KNOWLEDGE BASE
+--------------------------------------------------------------------------------
+File: `disease_guidance.json` (1,043 lines, covering all 38 classes across 14 crops):
+- Every class contains:
+  1. `disease_name`: Scientific and common name.
+  2. `crop`: Host crop category.
+  3. `status`: "healthy" or "diseased".
+  4. `symptoms`: Detailed botanical description of foliar lesions, margins, and progression.
+  5. `prevention`: 3-4 proactive cultural controls (crop rotation, spacing, resistant cultivars).
+  6. `management`: 3-4 integrated management steps (sanitation, organic treatments, labeled sprays).
+  7. `when_to_seek_help`: Clear criteria for consulting agricultural professionals.
+  8. `source_urls`: Verified university extension fact sheets (Penn State, Cornell, UC Davis, etc.).
+- Regulatory Disclaimer: Explicit warning that chemical treatments must strictly comply 
+  with local agricultural regulations, label instructions, and professional extension guidance.
+
+--------------------------------------------------------------------------------
+5.8. FULL 38-CLASS MODEL DIAGNOSTIC & AUDIT DRAWER
+--------------------------------------------------------------------------------
+- Collapsible inspection drawer on `detection.html`.
+- Displays all 38 output neurons of the MobileNetV2 architecture sorted by probability.
+- Highlights classes belonging to the selected crop in green, while displaying 
+  out-of-crop classes in muted tones.
+- Allows agronomists to audit network activations and detect cross-crop activation leaks.
+
+--------------------------------------------------------------------------------
+5.9. CLIENT-SIDE UPLOAD & ACADEMIC INTEGRITY ARCHITECTURE
+--------------------------------------------------------------------------------
+- Implemented in `js/detection.js`:
+  * Supports drag-and-drop, native file browser, and local sample specimen injection.
+  * Client-side metadata inspection (file size, dimensions, aspect ratio).
+  * Strict integrity policy: No random numbers, fake percentages, or simulated 
+    diagnoses in the browser.
+  * Graceful Offline State: If the Flask inference server is not running, 
+    displays a step-by-step instructional card with `python app.py` instructions.
+
+--------------------------------------------------------------------------------
+5.10. WINDOWS CONSOLE STREAM RESILIENCE (SafeStreamWrapper)
+--------------------------------------------------------------------------------
+- Windows terminal quirk: When running Flask under debug reloader or redirected 
+  consoles, standard writes to stdout/stderr can raise `OSError [Errno 22] Invalid argument`.
+- Implemented `SafeStreamWrapper` class and `safe_print()` helper in `app.py`:
+  Intercepts and gracefully silences Errno 22 on Windows without interrupting 
+  the inference pipeline or crashing the server.
+
+--------------------------------------------------------------------------------
+5.11. MODEL EVALUATION & BENCHMARKING HARNESS (evaluate_model.py)
+--------------------------------------------------------------------------------
+- Standalone CLI benchmarking tool:
+  * Reproduces the exact inference preprocessing pipeline (224x224 bilinear, [-1, 1] scaling).
+  * Computes per-class Precision, Recall, F1-Score, and Support.
+  * Computes Overall Accuracy, Macro F1, Weighted F1, and complete Confusion Matrix.
+  * Detects top confusion pairs (e.g. Tomato Leaf Mold vs. Early Blight).
+  * Computes crop-stratified accuracy breakdown across all 14 crop categories.
+  * Supports `--self_test` for instant verification without external datasets.
+  * Exports comprehensive diagnostic reports to `evaluation_report.json`.
+
+================================================================================
+6. CHRONOLOGICAL LOG OF NEW CHANGES & ENHANCEMENTS MADE
+================================================================================
+The following major upgrades and additions were engineered into the codebase:
+
+1. DUAL-BRANCH HEURISTICS ENGINE (`heuristics.py`):
+   - Created full computer-vision feature extraction engine using NumPy and SciPy.
+   - Built foliar canopy segmentation to eliminate lab countertop/background artifacts.
+   - Implemented Excess Green, Chlorosis, Necrosis, Bloom, and Rust indices.
+   - Engineered Laplacian radial gradient detector for Early Blight concentric target rings.
+   - Built connected component lesion cluster counter.
+
+2. HYBRID CONSENSUS ARBITER (`heuristics.py` & `app.py`):
+   - Developed dynamic weighting mechanism fusing ML probabilities and botanical heuristics.
+   - Created rule-based overrides for clean leaves, target rings, and powdery mildew.
+   - Added consensus badges and decision explanation narratives in API responses.
+
+3. TEST-TIME AUGMENTATION (TTA) & SPATIAL ROBUSTNESS (`app.py`):
+   - Integrated 5-view spatial augmentation (flips, crops, rotations) on every prediction.
+   - Added TTA variance calculation (sigma) to audit spatial sensitivity.
+
+4. TEMPERATURE SCALING CALIBRATION (`app.py`):
+   - Implemented Softmax Temperature Scaling (T = 1.40) to mitigate overconfident 
+     model probabilities.
+
+5. QUANTITATIVE SEVERITY STAGING (`heuristics.py`, `app.py`, `detection.js`, `detection.html`):
+   - Formulated mathematical lesion ratio: Diseased Area / Total Leaf Surface Area * 100.
+   - Built 5-stage developmental scale (None, Stage 1 Mild to Stage 4 Critical).
+   - Designed 3-segment visual meter bar (Healthy, Chlorosis, Necrosis) in frontend.
+
+6. CAUTIOUS UNCERTAINTY & AMBIGUOUS ADVISORY (`app.py`, `detection.js`, `styles.css`):
+   - Configured provisional 50% confidence threshold and 10% ambiguity margin.
+   - Built high-visibility amber warning cards guiding users to inspect leaf undersides.
+
+7. EXTENSIVE IPM KNOWLEDGE BASE (`disease_guidance.json`):
+   - Created a 1,043-line database covering all 38 classes across 14 crops.
+   - Integrated symptoms, prevention, management, expert help triggers, and live links 
+     to university extension services (Penn State, Cornell, UC Davis, Purdue).
+
+8. 38-CLASS MODEL DIAGNOSTIC DRAWER (`detection.html`, `detection.js`, `styles.css`):
+   - Implemented collapsible audit drawer showing full 38-neuron ranked distribution.
+   - Added visual highlighting for selected crop neurons vs non-target neurons.
+
+9. WINDOWS CONSOLE CRASH MITIGATION (`app.py`):
+   - Developed `SafeStreamWrapper` to handle Windows `OSError [Errno 22] Invalid argument`.
+
+10. STANDALONE MODEL BENCHMARKING HARNESS (`evaluate_model.py`):
+    - Built comprehensive evaluation script with metrics, confusion matrix, 
+      top confusion pair detection, crop-stratified accuracy, and self-test mode.
+
+11. STRICT ACADEMIC INTEGRITY PROTOCOL (`detection.js`):
+    - Removed any client-side simulated/random results.
+    - Added graceful offline fallback card with terminal startup instructions.
+
+12. DUAL-REQUIREMENT BUTTON ACTIVATION (`detection.js`, `styles.css`):
+    - Locked "Analyze Leaf" button until BOTH a crop tile and a valid leaf image 
+      are selected.
+
+================================================================================
+7. SUPPORTED HOST CROPS & 38-CLASS CATALOG
+================================================================================
+CropCare AI supports 14 crop species and 38 target classes from the PlantVillage 
+benchmark dataset:
+
+1. APPLE (4 classes):
+   - Apple Scab (Venturia inaequalis)
+   - Black Rot (Botryosphaeria obtusa)
+   - Cedar Apple Rust (Gymnosporangium juniperi-virginianae)
+   - Healthy Control
+
+2. BLUEBERRY (1 class):
+   - Healthy Control
+
+3. CHERRY (INCLUDING SOUR) (2 classes):
+   - Powdery Mildew (Podosphaera clandestina)
+   - Healthy Control
+
+4. CORN (MAIZE) (4 classes):
+   - Cercospora Leaf Spot / Gray Leaf Spot (Cercospora zeae-maydis)
+   - Common Rust (Puccinia sorghi)
+   - Northern Leaf Blight (Exserohilum turcicum)
+   - Healthy Control
+
+5. GRAPE (4 classes):
+   - Black Rot (Guignardia bidwellii)
+   - Esca / Black Measles (Phaeomoniella chlamydospora / Fomitiporia mediterranea)
+   - Leaf Blight / Isariopsis Leaf Spot (Pseudocercospora cladosporioides)
+   - Healthy Control
+
+6. CITRUS / ORANGE (1 class):
+   - Huanglongbing / Citrus Greening (Candidatus Liberibacter asiaticus)
+
+7. PEACH (2 classes):
+   - Bacterial Spot (Xanthomonas arboricola pv. pruni)
+   - Healthy Control
+
+8. BELL PEPPER (2 classes):
+   - Bacterial Spot (Xanthomonas campestris pv. vesicatoria)
+   - Healthy Control
+
+9. POTATO (3 classes):
+   - Early Blight (Alternaria solani)
+   - Late Blight (Phytophthora infestans)
+   - Healthy Control
+
+10. RASPBERRY (1 class):
+    - Healthy Control
+
+11. SOYBEAN (1 class):
+    - Healthy Control
+
+12. SQUASH (1 class):
+    - Powdery Mildew (Podosphaera xanthii)
+
+13. STRAWBERRY (2 classes):
+    - Leaf Scorch (Diplocarpon earlianum)
+    - Healthy Control
+
+14. TOMATO (10 classes):
+    - Bacterial Spot (Xanthomonas perforans)
+    - Early Blight (Alternaria linariae / A. solani)
+    - Late Blight (Phytophthora infestans)
+    - Leaf Mold (Passalora fulva)
+    - Septoria Leaf Spot (Septoria lycopersici)
+    - Spider Mites / Two-Spotted Spider Mite (Tetranychus urticae)
+    - Target Spot (Corynespora cassiicola)
+    - Tomato Yellow Leaf Curl Virus (TYLCV)
+    - Tomato Mosaic Virus (ToMV)
+    - Healthy Control
+
+Summary: 38 Total Classes (26 Pathological Conditions, 12 Healthy Controls).
+
+================================================================================
+8. LOCAL INSTALLATION, EXECUTION & REPRODUCTION GUIDE
+================================================================================
+
+PREREQUISITES:
+- Python 3.9, 3.10, or 3.11 installed.
+- Modern web browser (Chrome, Edge, Firefox, Safari).
+
+STEP 1: INSTALL PYTHON DEPENDENCIES
+Open PowerShell or Command Prompt in the project directory:
+```powershell
+cd c:\Users\purna\OneDrive\Desktop\CropDiseaseDiagnosis
+pip install -r requirements.txt
+```
+Or install directly:
+```powershell
+pip install flask flask-cors tensorflow pillow numpy scipy
+```
+
+STEP 2: START THE FLASK INFERENCE SERVER
+```powershell
+python app.py
+```
+Expected output:
+  [CropCare AI] Loaded 38 class names across 14 crop categories.
+  [CropCare AI] Loaded verified guidance for 38 classes.
+  [CropCare AI] Loading Keras model from crop_disease_model.keras...
+  [CropCare AI] MobileNetV2 model successfully loaded into memory.
+  =======================================================
+   CropCare AI Server running on http://localhost:5000
+   Frontend: http://localhost:5000/index.html
+   Detection: http://localhost:5000/detection.html
+  =======================================================
+
+STEP 3: OPEN THE APPLICATION
+In your browser, navigate to:
+- Landing Page:     http://localhost:5000/
+- Diagnostic Page:  http://localhost:5000/detection.html
+- About Page:       http://localhost:5000/about.html
+
+STEP 4: RUNNING A TEST DIAGNOSIS
+1. On `detection.html`, click the "Tomato" crop tile.
+2. Under "Upload Leaf Photograph", click "Use Botanical Sample Specimen".
+   (This loads the included Tomato Early Blight test image).
+3. Click "Analyze Leaf".
+4. Review the results:
+   - Primary Diagnosis: "Tomato Early Blight"
+   - Consensus Badge: "Dual-Branch Consensus" or "Heuristic-Refined ML Overfit"
+   - Decision Rationale Callout
+   - Comparative ML vs Heuristics cards
+   - Quantitative Foliar Severity bar (Chlorosis %, Necrosis %, Severity Stage)
+   - Prevention & IPM guidance with university extension links
+   - Collapsible 38-class diagnostic audit drawer
+
+STEP 5: RUNNING THE MODEL EVALUATION HARNESS
+To run self-test verification:
+```powershell
+python evaluate_model.py --self_test
+```
+To benchmark against an external test dataset folder:
+```powershell
+python evaluate_model.py --data_dir "C:\path\to\PlantVillage_test" --output_json evaluation_report.json
+```
+
+================================================================================
+9. ACADEMIC ETHICS & PRACTICAL AGRICULTURAL DISCLAIMER
+================================================================================
+CropCare AI is developed as an academic engineering research capstone project:
+1. INFORMATIONAL USE ONLY: Predictions, confidence values, and severity ratios 
+   are computer-vision approximations intended to support agricultural research 
+   and field scouting. They are NOT certified plant pathology diagnoses.
+2. NO AUTOMATED CHEMICAL SPRAYING: Diagnostic suggestions must never be used 
+   to trigger unverified chemical or pesticide applications without field 
+   confirmation.
+3. CONSULT LOCAL EXPERTS: Farmers and growers must always consult accredited 
+   county agricultural extension officers, certified crop advisors (CCAs), 
+   or professional plant pathology laboratories.
+4. REGULATORY ADHERENCE: All chemical interventions must strictly follow local, 
+   state, and national agricultural regulations and manufacturer label instructions.
+
+================================================================================
+END OF PROJECT DESCRIPTION
+Document generated: 2026-10-29
+CropCare AI Research Team
+================================================================================

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works — CropCare AI</title>
+  <meta name="description" content="Learn how CropCare AI works: 3 simple steps for users plus full technical details on the MobileNetV2 deep learning classifier, agronomic heuristics, PlantVillage 38 classes, and quantitative severity assessment.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23245C43'><path d='M12 2C6.5 2 2 6.5 2 12c0 3.6 1.9 6.8 4.8 8.5C6.3 19.3 6 17.7 6 16c0-5 3.5-9.3 8.3-10 1.2-.2 2.4-.1 3.5.2C17.2 4 14.8 2 12 2zm7.7 5.1C18.6 6.4 17.3 6 16 6c-4.4 0-8 3.6-8 8 0 1.5.4 3 1.2 4.2C10.1 19.3 11 20.3 12 21c5.5 0 10-4.5 10-10 0-1.4-.3-2.7-.8-3.9h-1.5z'/></svg>">
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-link" aria-label="CropCare AI Home">
+        <svg class="brand-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22C6.5 22 2 17.5 2 12c0-5.5 4.5-10 10-10 1.5 0 3 .3 4.3 1 1.2.7 2.3 1.6 3.1 2.7C20.6 7 21 8.5 21 10c0 6.6-5.4 12-12 12z"></path>
+          <path d="M12 2a10 10 0 0 1 10 10c0 5-3.5 9-8 10"></path>
+          <path d="M7 12c2.5-1 5.5 1 7.5 3"></path>
+          <path d="M11 7c1.5 2 1.5 5 0 7"></path>
+        </svg>
+        <span>CropCare AI</span>
+        <span class="brand-tag">Plant Helper</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="detection.html" class="nav-link">Check a Leaf</a></li>
+          <li><a href="about.html" class="nav-link active">How It Works</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="detection.html" class="btn btn-primary btn-sm">
+          <span>Check a Leaf</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="detection.html" class="mobile-nav-link">Check a Leaf</a></li>
+        <li><a href="about.html" class="mobile-nav-link active">How It Works</a></li>
+      </ul>
+      <a href="detection.html" class="btn btn-primary mobile-nav-cta">Check a Leaf</a>
+    </div>
+  </header>
+
+  <main id="mainContent" class="section">
+    <div class="container">
+      
+      <article class="editorial-article">
+        
+        <!-- Article Header -->
+        <header class="section-header text-left" style="margin-bottom: 2.5rem;">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              How It Works &amp; Project Details
+            </span>
+          </div>
+          <h1 class="hero-title" style="font-size: clamp(2rem, 3.8vw, 3rem); margin-bottom: 1rem;">
+            How CropCare AI Works
+          </h1>
+          <p class="section-lead">
+            A simple leaf-checking workflow on the surface, backed by a dual-branch deep learning and computer vision pipeline under the hood.
+          </p>
+        </header>
+
+        <!-- 1. Three Simple Steps -->
+        <section class="editorial-section reveal-on-scroll" id="steps">
+          <h2>3 Easy Steps for Users</h2>
+          <p class="editorial-lead">
+            Plant diseases cause an estimated 20% to 40% loss of global crop yields each year. Catching leaf issues early helps growers act quickly without unnecessary spraying.
+          </p>
+
+          <div class="about-workflow-grid">
+            <div class="about-step-card">
+              <div class="about-step-num">1</div>
+              <h3 class="about-step-title">Pick Your Crop</h3>
+              <p class="about-step-desc">
+                Choose the crop you want to inspect from 14 supported fruits and vegetables.
+              </p>
+            </div>
+
+            <div class="about-step-card">
+              <div class="about-step-num">2</div>
+              <h3 class="about-step-title">Upload a Leaf Photo</h3>
+              <p class="about-step-desc">
+                Add a clear, close-up picture of one leaf showing any spots, yellowing, or healthy green foliage.
+              </p>
+            </div>
+
+            <div class="about-step-card">
+              <div class="about-step-num">3</div>
+              <h3 class="about-step-title">View Results &amp; Care Tips</h3>
+              <p class="about-step-desc">
+                Get the predicted condition, visible leaf damage percentage, and plain-language causes and prevention tips.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Photo Tips -->
+        <section class="editorial-section reveal-on-scroll" id="photo-tips">
+          <h2>Tips for Taking a Good Photo</h2>
+          <p>
+            A clear photo helps both the AI model and visual feature checks give an accurate reading:
+          </p>
+          <ul style="padding-left: 1.5rem; margin-bottom: 1.5rem; color: var(--color-text); line-height: 1.75;">
+            <li style="margin-bottom: 0.5rem;">
+              <strong>Focus on one leaf:</strong> Hold the camera close enough so the leaf fills most of the frame and spots are sharp.
+            </li>
+            <li style="margin-bottom: 0.5rem;">
+              <strong>Use a plain background:</strong> Place the leaf against a clean, neutral surface without overlapping foliage or dirt clutter.
+            </li>
+            <li style="margin-bottom: 0.5rem;">
+              <strong>Use soft daylight:</strong> Take the picture in even natural light and avoid harsh sunlight glare, heavy shadows, or flash reflections.
+            </li>
+          </ul>
+
+          <div style="margin: 2rem 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border);">
+            <img src="assets/images/farm-field.jpg" alt="Healthy green crop rows growing in morning sunlight" style="width: 100%; height: 320px; object-fit: cover;">
+          </div>
+        </section>
+
+        <!-- 3. Technical Architecture & Dual-Branch Engine -->
+        <section class="editorial-section reveal-on-scroll" id="architecture">
+          <h2>Technical Details &amp; System Architecture</h2>
+          <p>
+            Behind the simple interface, <strong>CropCare AI</strong> runs a <strong>Dual-Branch Diagnostic Engine</strong> in Python (Flask) that pairs a deep convolutional neural network with deterministic computer-vision foliar heuristics. This dual-branch design protects against overfitting on laboratory datasets and provides quantitative leaf severity metrics.
+          </p>
+
+          <h3 style="margin-top: 1.5rem; margin-bottom: 0.6rem; font-size: 1.15rem;">Branch 1: MobileNetV2 Deep Learning Classifier (<code>app.py</code>)</h3>
+          <p>
+            The image classification backbone uses <strong>MobileNetV2</strong> (~3.4 million parameters, stored in <code>crop_disease_model.keras</code>), selected for its balance of accuracy and lightweight CPU inference:
+          </p>
+          <ul style="padding-left: 1.5rem; margin-bottom: 1.5rem; color: var(--color-text); line-height: 1.7;">
+            <li style="margin-bottom: 0.5rem;">
+              <strong>Core Building Blocks:</strong> Uses depthwise separable convolutions (factorizing spatial filtering and 1&times;1 pointwise projections to reduce compute by ~8–9&times;), inverted residual bottlenecks, and linear bottleneck projections.
+            </li>
+            <li style="margin-bottom: 0.5rem;">
+              <strong>Preprocessing &amp; 5-View Test-Time Augmentation (TTA):</strong> Each upload is converted to RGB and evaluated across 5 spatial views (original, horizontal flip, vertical flip, 5% center crop, and 180&deg; rotation), resized to <code>224 &times; 224 &times; 3</code> using bilinear resampling and normalized to <code>[-1, 1]</code> via <code>mobilenet_v2.preprocess_input</code>. Probabilities are averaged across views, and mean spatial standard deviation (&sigma;) is tracked.
+            </li>
+            <li style="margin-bottom: 0.5rem;">
+              <strong>Crop-Scoped Softmax Temperature Scaling:</strong> Candidate probabilities within the selected crop are calibrated using temperature scaling (<code>T = 1.40</code>) to soften overconfident, peaked predictions.
+            </li>
+          </ul>
+
+          <h3 style="margin-top: 1.5rem; margin-bottom: 0.6rem; font-size: 1.15rem;">Branch 2: Agronomic Computer Vision Heuristics (<code>heuristics.py</code>)</h3>
+          <p>
+            To guard against background shortcuts and laboratory dataset overfitting, a second deterministic pipeline analyzes physical leaf biomarkers using <strong>NumPy</strong> and <strong>SciPy</strong> (<code>scipy.ndimage</code>):
+          </p>
+          <ul style="padding-left: 1.5rem; margin-bottom: 1.5rem; color: var(--color-text); line-height: 1.7;">
+            <li style="margin-bottom: 0.5rem;">
+              <strong>Foliar Canopy Segmentation:</strong> Separates plant foliage from neutral grey, white, or black backgrounds in HSV space and applies morphological hole-filling (<code>binary_fill_holes</code>).
+            </li>
+            <li style="margin-bottom: 0.5rem;">
+              <strong>Colorimetric Biomarkers:</strong> Evaluates Excess Green Index (<code>ExG = 2G - R - B</code>) for healthy tissue, Chlorosis (yellowing), Necrosis (brown/black lesions), Fungal Bloom (white/ashy powdery mildew), and Rust Pustule Chroma.
+            </li>
+            <li style="margin-bottom: 0.5rem;">
+              <strong>Morphology &amp; Target Ring Detection:</strong> Uses 2D Laplacian edge gradients across affected zones to compute a concentric Target Ring Index (distinguishing Early Blight bullseye rings from Leaf Mold or Septoria) and <code>scipy.ndimage.label</code> to count connected lesion clusters and relative lesion scale.
+            </li>
+          </ul>
+
+          <h3 style="margin-top: 1.5rem; margin-bottom: 0.6rem; font-size: 1.15rem;">Dynamic Hybrid Consensus Arbiter</h3>
+          <p>
+            <code>evaluate_hybrid_consensus()</code> fuses calibrated MobileNetV2 probabilities (default weight <strong>55%</strong>) with normalized heuristic scores (default weight <strong>45%</strong>). When strong physical evidence is present—such as a pristine green leaf (&ge;88% healthy green, &lt;2% necrosis), strong concentric target rings (&ge;0.65), or dense powdery bloom (&ge;12%)—the arbiter increases heuristic weight up to <strong>70%–75%</strong> to override potential neural network misclassifications.
+          </p>
+
+          <div class="arch-diagram" role="region" aria-label="Architecture Pipeline Diagram">
+            <div class="flow-steps">
+              <div class="flow-step-item">
+                <div class="flow-step-num">Stage 1</div>
+                <div class="flow-step-title">Acquisition</div>
+                <div class="flow-step-sub">Crop selection + RGB leaf image upload (JPG/PNG/WEBP)</div>
+              </div>
+              <div class="flow-step-item">
+                <div class="flow-step-num">Stage 2</div>
+                <div class="flow-step-title">TTA &amp; Segmentation</div>
+                <div class="flow-step-sub">5-view 224&times;224 [-1, 1] prep &amp; HSV canopy masking</div>
+              </div>
+              <div class="flow-step-item">
+                <div class="flow-step-num">Stage 3</div>
+                <div class="flow-step-title">Dual-Branch Inference</div>
+                <div class="flow-step-sub">MobileNetV2 (T=1.40) + NumPy/SciPy lesion biomarkers</div>
+              </div>
+              <div class="flow-step-item">
+                <div class="flow-step-num">Stage 4</div>
+                <div class="flow-step-title">Consensus &amp; Guidance</div>
+                <div class="flow-step-sub">Hybrid arbiter, severity ratio, &amp; plain-language care tips</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Quantitative Severity Assessment & Uncertainty Screening -->
+        <section class="editorial-section reveal-on-scroll" id="severity">
+          <h2>Quantitative Severity &amp; Uncertainty Screening</h2>
+          <p>
+            Beyond predicting a disease class, the backend computes the visible percentage of impaired leaf tissue relative to the segmented leaf blade:
+          </p>
+          <div style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.5rem; margin: 1.5rem 0;">
+            <div style="font-weight: 700; color: var(--color-primary-dark); margin-bottom: 0.5rem;">
+              Severity Calculation Formula
+            </div>
+            <p style="font-family: monospace; font-size: 1.02rem; color: var(--color-text); margin-bottom: 0.75rem;">
+              Severity (%) = ( Chlorosis + Necrosis + Fungal Bloom + Rust Area / Total Leaf Surface Area ) &times; 100
+            </p>
+            <p style="font-size: 0.88rem; color: var(--color-text-muted); margin: 0;">
+              Severity is mapped to 5 stages: <strong>None / Healthy</strong> (&lt;2.5%), <strong>Stage 1 Mild</strong> (2.5%–10%), <strong>Stage 2 Moderate</strong> (10%–25%), <strong>Stage 3 Severe</strong> (25%–50%), and <strong>Stage 4 Critical</strong> (&ge;50%).
+            </p>
+          </div>
+          <p>
+            <strong>Uncertainty Screening:</strong> Predictions with top consensus probability below <code>CONFIDENCE_THRESHOLD</code> (default <code>0.50</code>) or where the margin between the #1 and #2 candidates is below <code>AMBIGUITY_MARGIN</code> (default <code>0.10</code>) automatically trigger a caution notice advising users to retake the photo, inspect leaf undersides, or consult an expert.
+          </p>
+
+          <h3 style="margin-top: 1.5rem; margin-bottom: 0.6rem; font-size: 1.15rem;">Technology Stack</h3>
+          <ul style="padding-left: 1.5rem; margin-bottom: 1rem; color: var(--color-text); line-height: 1.7;">
+            <li><strong>Backend API &amp; Inference:</strong> Python, Flask, Flask-CORS, TensorFlow / Keras, NumPy, SciPy, Pillow (<code>app.py</code>, <code>heuristics.py</code>, <code>evaluate_model.py</code>)</li>
+            <li><strong>Frontend Interface:</strong> Semantic HTML5, Vanilla CSS3, and Vanilla ES6+ JavaScript (<code>index.html</code>, <code>detection.html</code>, <code>about.html</code>, <code>js/detection.js</code>)</li>
+            <li><strong>Knowledge Base:</strong> 38-class label map (<code>class_names.json</code>) and plain-language guidance database with university extension references (<code>disease_guidance.json</code>)</li>
+          </ul>
+        </section>
+
+        <!-- 5. PlantVillage Dataset & 38 Classes -->
+        <section class="editorial-section reveal-on-scroll" id="crops">
+          <h2>PlantVillage Dataset &amp; 38 Supported Classes</h2>
+          <p>
+            The MobileNetV2 model is trained on the <strong>PlantVillage</strong> benchmark dataset (over 54,000 labeled leaf images) covering <strong>14 crop species</strong> and <strong>38 total classes</strong> (26 disease/pest conditions and 12 healthy controls):
+          </p>
+
+          <div class="class-stats-banner">
+            <div>
+              <div class="stat-item-number">38</div>
+              <div class="stat-item-label">Output Classes</div>
+            </div>
+            <div>
+              <div class="stat-item-number">14</div>
+              <div class="stat-item-label">Crop Species</div>
+            </div>
+            <div>
+              <div class="stat-item-number">26</div>
+              <div class="stat-item-label">Disease Conditions</div>
+            </div>
+            <div>
+              <div class="stat-item-number">12</div>
+              <div class="stat-item-label">Healthy Controls</div>
+            </div>
+          </div>
+
+          <p style="font-size: 0.95rem; color: var(--color-text-muted);">
+            Every class in <code>class_names.json</code> is paired with plain-language symptoms, causes, prevention tips, and university extension links in <code>disease_guidance.json</code>:
+          </p>
+
+          <!-- 14 Crop Categories Grid -->
+          <div class="crop-cards-grid">
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Apple</span>
+                <span class="crop-cat-count">4 classes</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Apple Scab</li>
+                <li>Black Rot</li>
+                <li>Cedar Apple Rust</li>
+                <li>Healthy</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Tomato</span>
+                <span class="crop-cat-count">10 classes</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Bacterial Spot</li>
+                <li>Early Blight</li>
+                <li>Late Blight</li>
+                <li>Leaf Mold</li>
+                <li>Septoria Leaf Spot</li>
+                <li>Spider Mites</li>
+                <li>Target Spot</li>
+                <li>Yellow Leaf Curl Virus</li>
+                <li>Mosaic Virus</li>
+                <li>Healthy</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Corn (Maize)</span>
+                <span class="crop-cat-count">4 classes</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Cercospora / Gray Leaf Spot</li>
+                <li>Common Rust</li>
+                <li>Northern Leaf Blight</li>
+                <li>Healthy</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Grape</span>
+                <span class="crop-cat-count">4 classes</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Black Rot</li>
+                <li>Esca (Black Measles)</li>
+                <li>Leaf Blight (Isariopsis)</li>
+                <li>Healthy</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Potato</span>
+                <span class="crop-cat-count">3 classes</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Early Blight</li>
+                <li>Late Blight</li>
+                <li>Healthy</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Bell Pepper</span>
+                <span class="crop-cat-count">2 classes</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Bacterial Spot</li>
+                <li>Healthy</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Cherry</span>
+                <span class="crop-cat-count">2 classes</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Powdery Mildew</li>
+                <li>Healthy</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Peach</span>
+                <span class="crop-cat-count">2 classes</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Bacterial Spot</li>
+                <li>Healthy</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Strawberry</span>
+                <span class="crop-cat-count">2 classes</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Leaf Scorch</li>
+                <li>Healthy</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Orange</span>
+                <span class="crop-cat-count">1 class</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Huanglongbing (Citrus Greening)</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Squash</span>
+                <span class="crop-cat-count">1 class</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Powdery Mildew</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Soybean</span>
+                <span class="crop-cat-count">1 class</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Healthy Control</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Blueberry</span>
+                <span class="crop-cat-count">1 class</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Healthy Control</li>
+              </ul>
+            </div>
+
+            <div class="crop-category-card">
+              <div class="crop-cat-header">
+                <span class="crop-cat-name">Raspberry</span>
+                <span class="crop-cat-count">1 class</span>
+              </div>
+              <ul class="crop-classes-list">
+                <li>Healthy Control</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Good to Know & Limitations -->
+        <section class="editorial-section reveal-on-scroll" id="good-to-know">
+          <h2>Limitations &amp; Good to Know</h2>
+          <p>
+            Keep these practical and technical limits in mind when reviewing predictions:
+          </p>
+
+          <div class="limitations-box">
+            <div class="limitations-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>Dataset Constraints &amp; Real-World Notes</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Lab vs. Field Photos (Distribution Shift):</strong> PlantVillage images were captured against uniform neutral backgrounds. Busy outdoor backgrounds, soil particles, or harsh glare can reduce classifier accuracy unless a plain backdrop is used.
+              </li>
+              <li>
+                <strong>Single-Label Assumption &amp; Co-Infection:</strong> Real leaves may have multiple issues at once (for example, pest feeding alongside a fungal spot), whereas the classifier ranks single primary labels per crop.
+              </li>
+              <li>
+                <strong>Visual Look-Alikes:</strong> Nutrient deficiencies (such as nitrogen or magnesium yellowing) or water stress can closely mimic viral or bacterial leaf symptoms.
+              </li>
+              <li>
+                <strong>Decision Support Only:</strong> Results are informational only and must not replace certified agronomic inspection before applying chemical treatments.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Next Step CTA -->
+        <div style="text-align: center; padding: 2.5rem 0 1rem;">
+          <a href="detection.html" class="btn btn-primary btn-lg">
+            <span>Check a Leaf Now</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-link">
+            <svg class="brand-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22C6.5 22 2 17.5 2 12c0-5.5 4.5-10 10-10 1.5 0 3 .3 4.3 1 1.2.7 2.3 1.6 3.1 2.7C20.6 7 21 8.5 21 10c0 6.6-5.4 12-12 12z"></path>
+              <path d="M12 2a10 10 0 0 1 10 10c0 5-3.5 9-8 10"></path>
+              <path d="M7 12c2.5-1 5.5 1 7.5 3"></path>
+            </svg>
+            <span>CropCare AI</span>
+          </a>
+          <p>A simple, easy-to-use tool to help spot leaf diseases early and share everyday tips to protect your plants.</p>
+        </div>
+        <div class="footer-nav-col">
+          <h4 class="footer-title">Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="detection.html">Check a Leaf</a></li>
+            <li><a href="about.html">How It Works</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h4 class="footer-title">Helpful Info &amp; Specs</h4>
+          <ul class="footer-links">
+            <li><a href="#steps">3 Easy Steps</a></li>
+            <li><a href="#architecture">System Architecture</a></li>
+            <li><a href="#severity">Severity Calculation</a></li>
+            <li><a href="#crops">38 Supported Classes</a></li>
+            <li><a href="#good-to-know">Limitations</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-disclaimer">
+          <strong>Friendly Reminder:</strong> CropCare AI is an informational helper for checking plant leaves. Always ask a local farm advisor or garden specialist before applying chemical sprays.
+        </p>
+        <p class="footer-copy">&copy; 2026 CropCare AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
