@@ -12,6 +12,7 @@ import os
 import sys
 import io
 import json
+import threading
 from flask import Flask, request, jsonify, send_from_directory
 
 # Protect standard streams against invalid console handles on Windows.
@@ -91,12 +92,18 @@ def add_cors_and_pna_headers(response):
     return response
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+TFLITE_MODEL_PATH = os.path.join(BASE_DIR, "crop_disease_model.tflite")
 MODEL_PATH = os.path.join(BASE_DIR, "crop_disease_model.keras")
 CLASS_NAMES_PATH = os.path.join(BASE_DIR, "class_names.json")
 DISEASE_GUIDANCE_PATH = os.path.join(BASE_DIR, "disease_guidance.json")
 
 # Global model and class names holders
 model = None
+tflite_interpreter = None
+tflite_input_index = None
+tflite_output_index = None
+model_backend = None
+tflite_lock = threading.Lock()
 class_names = []
 crop_to_indices = {}
 disease_guidance = {}
@@ -191,7 +198,8 @@ def resolve_crop(crop_input):
     return None, None
 
 def load_resources():
-    global model, class_names, crop_to_indices, disease_guidance
+    global model, tflite_interpreter, tflite_input_index, tflite_output_index, model_backend
+    global class_names, crop_to_indices, disease_guidance
     
     # 1. Load class names and dynamically index by crop prefix
     if os.path.exists(CLASS_NAMES_PATH):
@@ -215,18 +223,57 @@ def load_resources():
     else:
         print(f"[CropCare AI] Warning: {DISEASE_GUIDANCE_PATH} not found.")
 
-    # 3. Load Keras model if TensorFlow is installed
+    # 3. Prefer lightweight TFLite/LiteRT model when available (low memory for cloud free tiers)
+    if os.path.exists(TFLITE_MODEL_PATH):
+        interpreter_cls = None
+        backend_name = None
+        for mod_name, attr_name, label in [
+            ("ai_edge_litert.interpreter", "Interpreter", "litert"),
+            ("tflite_runtime.interpreter", "Interpreter", "tflite_runtime"),
+        ]:
+            try:
+                mod = __import__(mod_name, fromlist=[attr_name])
+                interpreter_cls = getattr(mod, attr_name)
+                backend_name = label
+                break
+            except ImportError:
+                continue
+
+        if interpreter_cls is None:
+            try:
+                import tensorflow as tf
+                interpreter_cls = tf.lite.Interpreter
+                backend_name = "tf_lite"
+            except ImportError:
+                pass
+
+        if interpreter_cls is not None:
+            try:
+                print(f"[CropCare AI] Loading TFLite model from {TFLITE_MODEL_PATH} ({backend_name})...")
+                tflite_interpreter = interpreter_cls(model_path=TFLITE_MODEL_PATH)
+                tflite_interpreter.allocate_tensors()
+                tflite_input_index = tflite_interpreter.get_input_details()[0]["index"]
+                tflite_output_index = tflite_interpreter.get_output_details()[0]["index"]
+                model_backend = backend_name
+                print(f"[CropCare AI] MobileNetV2 TFLite model loaded via {backend_name}.")
+                return
+            except Exception as e:
+                print(f"[CropCare AI] Error loading TFLite model: {e}")
+                tflite_interpreter = None
+
+    # 4. Fallback: Load full Keras model if TensorFlow is installed
     try:
         import tensorflow as tf
         if os.path.exists(MODEL_PATH):
             print(f"[CropCare AI] Loading Keras model from {MODEL_PATH}...")
             model = tf.keras.models.load_model(MODEL_PATH)
-            print("[CropCare AI] MobileNetV2 model successfully loaded into memory.")
+            model_backend = "keras"
+            print("[CropCare AI] MobileNetV2 Keras model successfully loaded into memory.")
         else:
             print(f"[CropCare AI] Warning: {MODEL_PATH} not found.")
     except ImportError:
-        print("[CropCare AI] Note: TensorFlow is not installed in the current environment.")
-        print("To enable model inference, run: pip install tensorflow pillow flask-cors")
+        print("[CropCare AI] Note: Neither ai-edge-litert nor TensorFlow is installed in the current environment.")
+        print("To enable model inference, run: pip install -r requirements.txt")
     except Exception as e:
         print(f"[CropCare AI] Error loading model: {e}")
 
@@ -251,7 +298,8 @@ def health():
     return jsonify({
         "status": "online",
         "service": "CropCare AI Inference API",
-        "model_loaded": model is not None,
+        "model_loaded": (tflite_interpreter is not None) or (model is not None),
+        "model_backend": model_backend,
         "classes_count": len(class_names),
         "crops_count": len(crop_to_indices),
         "supported_crops": sorted(list(crop_to_indices.keys())),
@@ -299,16 +347,15 @@ def predict():
             "supported_crops": sorted(list(crop_to_indices.keys()))
         }), 400
 
-    if model is None:
+    if tflite_interpreter is None and model is None:
         return jsonify({
             "error": "The MobileNetV2 model is not currently loaded on the server.",
-            "suggestion": "Ensure tensorflow is installed ('pip install tensorflow') and 'crop_disease_model.keras' exists."
+            "suggestion": "Ensure ai-edge-litert or tensorflow is installed and the model file exists."
         }), 503
 
     try:
         from PIL import Image
         import numpy as np
-        import tensorflow as tf
 
         # Read and prepare image
         file.seek(0)
@@ -335,8 +382,20 @@ def predict():
             np.array(v.resize((224, 224), Image.Resampling.BILINEAR), dtype=np.float32)
             for v in tta_views
         ])
-        batch_preprocessed = tf.keras.applications.mobilenet_v2.preprocess_input(batch)
-        tta_predictions = model.predict(batch_preprocessed, verbose=0) # shape: (5, 38)
+        # Exact MobileNetV2 [-1, 1] scaling without requiring full TensorFlow import
+        batch_preprocessed = (batch / 127.5) - 1.0
+
+        if tflite_interpreter is not None:
+            view_outputs = []
+            with tflite_lock:
+                for i in range(batch_preprocessed.shape[0]):
+                    sample = np.ascontiguousarray(batch_preprocessed[i:i + 1], dtype=np.float32)
+                    tflite_interpreter.set_tensor(tflite_input_index, sample)
+                    tflite_interpreter.invoke()
+                    view_outputs.append(tflite_interpreter.get_tensor(tflite_output_index)[0].copy())
+            tta_predictions = np.array(view_outputs, dtype=np.float32) # shape: (5, 38)
+        else:
+            tta_predictions = model.predict(batch_preprocessed, verbose=0) # shape: (5, 38)
 
         # Average prediction across augmented spatial perspectives
         predictions = np.mean(tta_predictions, axis=0) # shape: (38,)

@@ -1,12 +1,3 @@
----
-title: CropCare AI
-emoji: 🌿
-colorFrom: green
-colorTo: emerald
-sdk: docker
-app_port: 7860
----
-
 # CropCare AI — Crop Disease Diagnosis & Leaf Health Checker
 
 **CropCare AI** is a web application that checks crop leaf photographs for common plant diseases, estimates how much of the leaf is affected, and explains **signs, simple causes, prevention habits, and practical care steps** in plain, non-technical language.
@@ -199,16 +190,16 @@ python evaluate_model.py --data_dir "C:\path\to\PlantVillage_test" --output_json
 
 ---
 
-## Deploying to the Cloud
+## Deploying to the Cloud (100% Free on Render)
 
-Because this app runs **Python + TensorFlow (`app.py`)**, static-only hosts (**GitHub Pages**, **Netlify**, **Vercel**) cannot run the `.keras` ML backend by themselves. Use one of the Python/Docker hosting setups below:
+The model is converted to a lightweight TensorFlow Lite file (`crop_disease_model.tflite`, 8.66 MB) and uses `ai-edge-litert` on Linux servers (`app.py`), keeping total memory usage well below **512 MB** so it runs cleanly on **Render's Free Tier (no credit card required)**:
 
-1. **Hugging Face Spaces (Free Tier — 16 GB RAM, Recommended for Free Hosting)**
-   - Create a **Docker (Blank)** Space on [huggingface.co/new-space](https://huggingface.co/new-space).
-   - Add the Hugging Face YAML metadata block (`sdk: docker`, `app_port: 7860`) to the top of `README.md` if deploying directly to a Space, and push the repo; Hugging Face builds `Dockerfile` automatically.
-2. **Railway / Render (Connect directly to GitHub)**
-   - Connect the GitHub repository (`Dockerfile` and `Procfile` are already configured with `gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120 app:app`).
-   - *Note:* Render's free 512 MB RAM instance may run out of memory loading TensorFlow; Railway or Hugging Face Spaces provides sufficient RAM.
+1. **Render (Recommended Free Host — Connects to GitHub)**
+   - Go to [render.com](https://render.com) -> sign in with **GitHub** -> **New +** -> **Web Service**.
+   - Connect `Jashosna/cropcare-ai`, choose **Docker** runtime, select **Free** (\$0/month), and click **Deploy Web Service**.
+2. **Railway / Docker Hosts**
+   - `Dockerfile` and `Procfile` are configured with `gunicorn --bind 0.0.0.0:${PORT:-7860} --workers 1 --threads 2 --timeout 180 app:app`.
+   - Note: Static-only hosts (**GitHub Pages**, **Netlify**) only serve static HTML/CSS/JS and cannot run the Python Flask API (`app.py`).
 
 ---
 
