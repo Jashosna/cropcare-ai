@@ -1,5 +1,13 @@
 # CropCare AI — Crop Disease Diagnosis & Leaf Health Checker
 
+**Live Website:** [https://cropcare-ai-iuan.onrender.com](https://cropcare-ai-iuan.onrender.com)
+
+- **Home:** [https://cropcare-ai-iuan.onrender.com/](https://cropcare-ai-iuan.onrender.com/)
+- **Check a Leaf:** [https://cropcare-ai-iuan.onrender.com/detection.html](https://cropcare-ai-iuan.onrender.com/detection.html)
+- **How It Works:** [https://cropcare-ai-iuan.onrender.com/about.html](https://cropcare-ai-iuan.onrender.com/about.html)
+
+> *Note: Hosted on Render's free tier. If the site has had no visitors for 15 minutes, the first load automatically wakes the server up in ~30–60 seconds; subsequent checks run immediately.*
+
 **CropCare AI** is a web application that checks crop leaf photographs for common plant diseases, estimates how much of the leaf is affected, and explains **signs, simple causes, prevention habits, and practical care steps** in plain, non-technical language.
 
 The interface is intentionally split for both everyday users and technical reviewers:
@@ -8,20 +16,22 @@ The interface is intentionally split for both everyday users and technical revie
 
 ---
 
-## Key Features & Latest Updates
+## Key Features & Latest Changes
 
 - **User-Friendly UI (`index.html`, `detection.html`, `js/detection.js`)**:
-  - Removed confusing technical jargon from the main leaf-checking workflow (no raw neuron tables, tensor specs, or internal branch telemetry in the user view).
+  - Removed technical jargon from the main leaf-checking workflow (no raw neuron tables, tensor specs, or internal branch telemetry in the user view).
   - Simple 2-step check: **Pick Your Crop** (14 crops) -> **Upload a Leaf Photo** (or click **Try Sample**).
   - Plain-language leaf damage meter (**Healthy Green**, **Yellowing**, **Brown / Damaged**) with simple condition levels (*Healthy*, *Mild*, *Moderate*, *High*, *Very High*).
 - **Plain-Language Causes & Preventions (`disease_guidance.json`)**:
   - Covers all **38 crop/condition classes** across **14 crops**.
-  - Every entry includes simple, easy-to-read **Signs to Look For**, **What Causes This** (`causes`), **How to Prevent It** (`prevention`), **What You Can Do Now** (`management`), **When to Ask a Local Expert**, and university extension reading links.
-- **Dual-Branch Diagnostic Engine (`app.py` + `heuristics.py`)**:
-  - Combines a **MobileNetV2** deep learning classifier (`crop_disease_model.keras`) with **NumPy/SciPy computer vision heuristics** via a dynamic **Hybrid Consensus Arbiter** to reduce laboratory dataset overfitting.
-- **Production & Cloud Deployment Ready**:
-  - Dynamic frontend API origin detection in `js/detection.js` (uses same-origin `/api/predict` when served by Flask/Docker, or `http://localhost:5000` for `file://` and local static dev servers).
-  - Added `Dockerfile`, `Procfile`, `.dockerignore`, `.gitignore`, and updated `requirements.txt` (`scipy`, `gunicorn`).
+  - Every entry includes easy-to-read **Signs to Look For**, **What Causes This** (`causes`), **How to Prevent It** (`prevention`), **What You Can Do Now** (`management`), **When to Ask a Local Expert**, and trusted extension links.
+- **Lightweight TFLite Inference (`crop_disease_model.tflite` + `app.py`)**:
+  - Converted the Keras model (`crop_disease_model.keras`, 9.74 MB) into `crop_disease_model.tflite` (8.66 MB) for fast, low-memory CPU inference via **`ai-edge-litert`** (`litert`), with automatic fallback to `tflite_runtime`, `tf.lite.Interpreter`, or full Keras.
+  - Replaced `tf.keras.applications.mobilenet_v2.preprocess_input` with exact `[-1, 1]` scaling (`(batch / 127.5) - 1.0`) so Linux production servers run without importing full TensorFlow, fitting comfortably inside Render's 512 MB free tier.
+  - Added thread-safe TFLite inference (`threading.Lock()`) for concurrent Gunicorn threads.
+- **Cloud Deployment & Auto-Deploy (`Dockerfile`, `Procfile`, `requirements.txt`, `js/detection.js`)**:
+  - Dynamic API origin detection in `js/detection.js` uses same-origin `/api/predict` when hosted live (Render / Flask / Docker) and falls back to `http://localhost:5000` only for `file://` or separate local dev ports (`5500`, `5501`, `3000`, `8000`, `8080`).
+  - Configured `Dockerfile` (`python:3.11-slim`, memory-tuned `TF_ENABLE_ONEDNN_OPTS=0`, `OMP_NUM_THREADS=1`, `MALLOC_TRIM_THRESHOLD_=100000`, `gunicorn --workers 1 --threads 2 --timeout 180`), `Procfile`, `.dockerignore`, and `.gitignore`.
 
 ---
 
@@ -29,12 +39,15 @@ The interface is intentionally split for both everyday users and technical revie
 
 CropCare AI does not rely on a single raw neural network prediction alone. It uses **two independent evaluation branches** fused by a **consensus arbiter**, plus a **severity & uncertainty module**:
 
-### 1. Deep Learning Model — MobileNetV2 (`crop_disease_model.keras`)
-- **Architecture**: **MobileNetV2** convolutional neural network (~3.4M parameters, 9.74 MB `.keras` file) using depthwise separable convolutions, inverted residual bottlenecks, and linear bottleneck projections.
+### 1. Deep Learning Model — MobileNetV2 (`crop_disease_model.tflite` / `crop_disease_model.keras`)
+- **Architecture**: **MobileNetV2** convolutional neural network (~3.4M parameters; 8.66 MB `.tflite` and 9.74 MB `.keras`) using depthwise separable convolutions, inverted residual bottlenecks, and linear bottleneck projections.
+- **Runtime Engine**:
+  - Production (Linux): `ai-edge-litert` (`Interpreter` with XNNPACK CPU delegate).
+  - Local fallback: `tflite_runtime`, `tf.lite.Interpreter`, or TensorFlow/Keras `load_model`.
 - **Training Dataset**: **PlantVillage** benchmark dataset (54,000+ labeled leaf images) across **14 crop species** and **38 classes** (26 diseased/pest conditions + 12 healthy classes), mapped in `class_names.json`.
 - **5-View Test-Time Augmentation (TTA)** in `app.py`:
   - Each uploaded photo is converted to RGB and evaluated across 5 spatial views: original, horizontal flip, vertical flip, 5% center crop, and 180° rotation.
-  - Each view is resized to `224 × 224 × 3` (bilinear resampling) and scaled to `[-1, 1]` using `tf.keras.applications.mobilenet_v2.preprocess_input`.
+  - Each view is resized to `224 × 224 × 3` (bilinear resampling) and scaled to `[-1, 1]` via `(batch / 127.5) - 1.0`.
   - Predictions are averaged across all 5 views, and mean spatial standard deviation (`tta_mean_variance`) is computed.
 - **Crop-Scoped Softmax Temperature Calibration**:
   - Candidate output indices are filtered to the user's selected crop (resolved via `CROP_ALIASES` / `resolve_crop()` in `app.py`).
@@ -76,7 +89,16 @@ CropCare AI does not rely on a single raw neural network prediction alone. It us
 
 ---
 
-## How Everything Connects (End-to-End Flow)
+## Application & Deployment Workflow
+
+### 1. User Workflow (Website Experience)
+1. **Home (`index.html`)**: User views a plain-language overview and clicks **Check a Leaf Now**.
+2. **Pick Crop (`detection.html`)**: User selects 1 of 14 supported crops.
+3. **Upload Photo**: User drops/uploads a leaf image (`JPG`, `PNG`, `WEBP`, up to `12 MB`) or clicks **Try Sample** to test with the built-in tomato leaf specimen.
+4. **View Leaf Health Report**: Displays condition name, match certainty bar, uncertainty prompt (if needed), leaf damage meter (*Healthy Green*, *Yellowing*, *Brown / Damaged*), simple **Signs**, **Causes**, **Prevention**, **Care Tips**, **When to Ask a Local Expert**, and **Other Possibilities**.
+5. **Learn More (`about.html`)**: Users or technical reviewers can read the 3-step guide, photo tips, supported crops, and full system architecture.
+
+### 2. Backend Diagnostic Pipeline (`POST /api/predict`)
 
 ```text
 [ Browser: detection.html + js/detection.js ]
@@ -84,10 +106,10 @@ CropCare AI does not rely on a single raw neural network prediction alone. It us
    2. Client sends POST /api/predict (multipart/form-data: crop + file)
           │
           ▼
-[ Flask Backend: app.py ]
+[ Flask + Gunicorn Backend: app.py ]
    3. Validates file & resolves crop -> matching indices in class_names.json
    4. Forks image into two parallel evaluation branches:
-          ├──► Branch 1: 5-view TTA -> 224x224 [-1, 1] -> MobileNetV2 (crop_disease_model.keras)
+          ├──► Branch 1: 5-view TTA -> 224x224 [-1, 1] -> MobileNetV2 (crop_disease_model.tflite)
           │               -> crop-scoped Softmax calibration (T = 1.40)
           └──► Branch 2: HSV segmentation + ExG/Chlorosis/Necrosis/Bloom/Rust + Laplacian rings
                           -> heuristic scores (heuristics.py)
@@ -105,9 +127,25 @@ CropCare AI does not rely on a single raw neural network prediction alone. It us
         - Other Possibilities (when crop has multiple classes)
 ```
 
+### 3. GitHub-to-Render Deployment Workflow
+
+```text
+[ Local Workspace ] ──(git push origin main)──► [ GitHub: Jashosna/cropcare-ai ]
+                                                         │
+                                              (Auto-triggered webhook)
+                                                         ▼
+                                                [ Render Docker Build ]
+                                          - Base: python:3.11-slim
+                                          - Installs requirements.txt (ai-edge-litert, scipy, gunicorn)
+                                          - Runs: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 180 app:app
+                                                         │
+                                                         ▼
+                                       [ Live App: https://cropcare-ai-iuan.onrender.com ]
+```
+
 ### API Endpoints (`app.py`)
 - `GET /` and `GET /<path>`: Serves static frontend pages (`index.html`, `detection.html`, `about.html`, `css/`, `js/`, `assets/`).
-- `GET /api/health`: Returns server status, whether `crop_disease_model.keras` and `disease_guidance.json` are loaded, supported crops, and uncertainty thresholds.
+- `GET /api/health`: Returns server status, `model_loaded`, `model_backend` (`litert`, `tflite_runtime`, `tf_lite`, or `keras`), supported crops, and uncertainty thresholds.
 - `POST /api/predict`: Accepts `file` and `crop` (`multipart/form-data`), runs the dual-branch pipeline, and returns prediction, severity, uncertainty, guidance, and diagnostic metadata.
 
 ---
@@ -116,31 +154,32 @@ CropCare AI does not rely on a single raw neural network prediction alone. It us
 
 ```text
 CropDiseaseDiagnosis/
-├── index.html                  # User-friendly landing page
-├── detection.html              # Clean 2-step Leaf Health Checker UI
-├── about.html                  # "How It Works" page (3-step guide + full technical architecture)
+├── index.html                   # User-friendly landing page
+├── detection.html               # Clean 2-step Leaf Health Checker UI
+├── about.html                   # "How It Works" page (3-step guide + full technical architecture)
 ├── css/
-│   └── styles.css              # Design system & responsive stylesheet
+│   └── styles.css               # Design system & responsive stylesheet
 ├── js/
-│   ├── main.js                 # Navigation, mobile drawer, scroll animations
-│   └── detection.js            # Crop selection, photo upload, API integration, plain-language results
+│   ├── main.js                  # Navigation, mobile drawer, scroll animations
+│   └── detection.js             # Crop selection, photo upload, API integration, plain-language results
 ├── assets/
 │   └── images/
-│       ├── hero-leaf.jpg       # Landing page hero image
-│       ├── farm-field.jpg      # Crop field photo for How It Works page
-│       └── sample-leaf.jpg     # Built-in Tomato Early Blight sample photo
-├── app.py                      # Flask server, TTA + MobileNetV2 inference, API endpoints
-├── heuristics.py               # Foliar segmentation, colorimetric/ring features, hybrid consensus arbiter
-├── evaluate_model.py           # CLI benchmarking script (Precision, Recall, F1, Confusion Matrix)
-├── crop_disease_model.keras    # Trained MobileNetV2 Keras model (38 classes)
-├── class_names.json            # 38 PlantVillage class labels across 14 crops
-├── disease_guidance.json       # Plain-language signs, causes, prevention & care database (38 classes)
-├── requirements.txt            # Python dependencies (Flask, TensorFlow, SciPy, Gunicorn, etc.)
-├── Dockerfile                  # Production Docker setup (Python 3.11 + Gunicorn on port 7860/$PORT)
-├── Procfile                    # Process command for PaaS hosting (Render / Railway)
-├── .dockerignore               # Excludes cache & duplicate files from Docker image
-├── .gitignore                  # Excludes cache & duplicate files from Git
-└── PROJECT_DESCRIPTION.txt     # Detailed engineering documentation
+│       ├── hero-leaf.jpg        # Landing page hero image
+│       ├── farm-field.jpg       # Crop field photo for How It Works page
+│       └── sample-leaf.jpg      # Built-in Tomato Early Blight sample photo
+├── app.py                       # Flask server, TFLite/Keras inference, TTA, API endpoints
+├── heuristics.py                # Foliar segmentation, colorimetric/ring features, hybrid consensus arbiter
+├── evaluate_model.py            # CLI benchmarking script (Precision, Recall, F1, Confusion Matrix)
+├── crop_disease_model.tflite    # Lightweight TFLite MobileNetV2 model (8.66 MB, primary runtime)
+├── crop_disease_model.keras     # Original Keras MobileNetV2 model (9.74 MB, fallback & evaluation)
+├── class_names.json             # 38 PlantVillage class labels across 14 crops
+├── disease_guidance.json        # Plain-language signs, causes, prevention & care database (38 classes)
+├── requirements.txt             # Python dependencies (Flask, ai-edge-litert on Linux, SciPy, Gunicorn)
+├── Dockerfile                   # Production Docker setup (Python 3.11 + Gunicorn on $PORT/7860)
+├── Procfile                     # Process command for PaaS hosting
+├── .dockerignore                # Excludes cache & duplicate files from Docker image
+├── .gitignore                   # Excludes cache & duplicate files from Git
+└── PROJECT_DESCRIPTION.txt      # Detailed engineering documentation
 ```
 
 ---
@@ -190,16 +229,14 @@ python evaluate_model.py --data_dir "C:\path\to\PlantVillage_test" --output_json
 
 ---
 
-## Deploying to the Cloud (100% Free on Render)
+## Deploying to the Cloud (Free on Render)
 
-The model is converted to a lightweight TensorFlow Lite file (`crop_disease_model.tflite`, 8.66 MB) and uses `ai-edge-litert` on Linux servers (`app.py`), keeping total memory usage well below **512 MB** so it runs cleanly on **Render's Free Tier (no credit card required)**:
-
-1. **Render (Recommended Free Host — Connects to GitHub)**
-   - Go to [render.com](https://render.com) -> sign in with **GitHub** -> **New +** -> **Web Service**.
-   - Connect `Jashosna/cropcare-ai`, choose **Docker** runtime, select **Free** (\$0/month), and click **Deploy Web Service**.
-2. **Railway / Docker Hosts**
-   - `Dockerfile` and `Procfile` are configured with `gunicorn --bind 0.0.0.0:${PORT:-7860} --workers 1 --threads 2 --timeout 180 app:app`.
-   - Note: Static-only hosts (**GitHub Pages**, **Netlify**) only serve static HTML/CSS/JS and cannot run the Python Flask API (`app.py`).
+- **Live Deployment:** [https://cropcare-ai-iuan.onrender.com](https://cropcare-ai-iuan.onrender.com)
+- **Setup Summary:**
+  1. Connect `Jashosna/cropcare-ai` on [render.com](https://render.com) as a **Web Service**.
+  2. Choose **Docker** runtime, `main` branch, and **Free** ($0/month, 512 MB RAM).
+  3. Render automatically builds `Dockerfile` with `ai-edge-litert` and `crop_disease_model.tflite` (~8.66 MB) and serves both the frontend pages and `/api/predict` backend together.
+  4. Note: Static-only hosts (**GitHub Pages**, **Netlify**) only serve static HTML/CSS/JS and cannot run the Python Flask API (`app.py`).
 
 ---
 
