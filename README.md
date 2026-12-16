@@ -1,3 +1,12 @@
+---
+title: CropCare AI
+emoji: 🌿
+colorFrom: green
+colorTo: emerald
+sdk: docker
+app_port: 7860
+---
+
 # CropCare AI — Crop Disease Diagnosis & Leaf Health Checker
 
 **CropCare AI** is a web application that checks crop leaf photographs for common plant diseases, estimates how much of the leaf is affected, and explains **signs, simple causes, prevention habits, and practical care steps** in plain, non-technical language.
